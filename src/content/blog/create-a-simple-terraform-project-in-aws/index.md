@@ -3,7 +3,7 @@ title: "Create a simple Terraform project in AWS"
 description: "Create a simple Terraform project in AWS where you deploy a simple S3 bucket authenticated by AWS CLI"
 pubDate: 2023-11-19
 updatedDate: 2023-12-03
-tags: ['how-to', 'aws', 'identity', 'object-storage', 'cli', 'iac', 'terraform']
+tags: ['aws', 'terraform']
 ---
 Infrastructure as Code (IaC) is the new normal in cloud; I would go as far as to say it's a must have for all production use cases. Don't get me wrong, I love ClickOps, and I'm 100% guilty of clicking through the console to test out the latest and greatest AWS services. But it's hard to ignore the [benefits of IaC](https://aws.amazon.com/what-is/iac/#seo-faq-pairs#what-are-the-benefits-of-infrastructure-as-code); simplifying multi-environment deployments, avoiding configuration errors that could be introduced through manual deployments, and building on best practices through a tracked codebase. I would also add that the declarative nature of IaC makes it self-documenting. Good IaC should be simple to read and understand above anything!
 

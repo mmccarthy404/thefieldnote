@@ -2,7 +2,7 @@
 title: "Secure Terraform CICD with GitHub Actions and OIDC in AWS"
 description: "Setup secure Terraform CICD with GitHub Actions authenticated by a GitHub OIDC federated IAM role according to best practices"
 pubDate: 2024-02-04
-tags: ['how-to', 'aws', 'identity', 'object-storage', 'iac', 'terraform', 'github', 'devops']
+tags: ['aws', 'terraform']
 ---
 Automation makes life easier, and coding is no exception. Continuous integration (CI) and continuous deployment (CD), or more commonly referred to collectively as CICD is the coding practice of regularly merging code changes into a central repository or repo coupled with the automation used to build, test and deploy said changes; feel free to dive into a [deeper explanation](https://docs.aws.amazon.com/whitepapers/latest/practicing-continuous-integration-continuous-delivery/what-is-continuous-integration-and-continuous-deliverydeployment.html).
 

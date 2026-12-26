@@ -2,6 +2,23 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// The only tags a post may use, so they stay few enough to be useful. Tag the
+// subject, not the kind of post (no `how-to`). There is no `databricks` tag:
+// that is what the blog is about, so tag the area instead. Add one only when
+// about three posts will share it. Lowercase letters, numbers and single
+// hyphens, because each tag is also a URL.
+const TAGS = [
+	'aws',
+	'cost',
+	'genie',
+	'networking',
+	'security',
+	'streaming',
+	'terraform',
+	'unity-catalog',
+] as const;
+const MAX_TAGS = 3;
+
 // Conventional frontmatter field names, so posts stay portable to any other
 // generator. No issue or series number field — numbered posts were considered
 // and rejected.
@@ -13,8 +30,7 @@ const blog = defineCollection({
 			description: z.string(),
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
-			tags: z.array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/,
-				'Tags must use lowercase letters, numbers, and single hyphens.')).default([]),
+			tags: z.array(z.enum(TAGS)).max(MAX_TAGS).default([]),
 			draft: z.boolean().default(false),
 			heroImage: image().optional(),
 			/** For posts cross-posted elsewhere. */

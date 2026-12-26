@@ -209,7 +209,7 @@ title:         # string, required
 description:   # string, required — used for OG and RSS
 pubDate:       # date, required
 updatedDate:   # date, optional
-tags:          # string[], default [] — lowercase letters/numbers, single hyphens
+tags:          # string[], default [] — up to three, from TAGS in the schema
 draft:         # boolean, default false
 heroImage:     # optional
 canonicalUrl:  # optional — for posts cross-posted elsewhere
@@ -218,8 +218,14 @@ canonicalUrl:  # optional — for posts cross-posted elsewhere
 Do **not** add an issue or series number field. Numbered posts were considered
 and rejected.
 
-Tags are validated as URL-safe slugs (for example, `unity-catalog`). Publication
-dates render in UTC so date-only frontmatter agrees between local and CI builds.
+**Tags come from a fixed list**, `TAGS` in `src/content.config.ts`, with at most
+three per post; anything else fails the build. The old posts had 12 tags across
+five posts, two of them on every post. Tag the subject, not the kind of post
+(no `how-to`), and do not add `databricks`: most posts will be about it, so it
+would mean "everything". Add a tag only when about three posts will share it,
+and ask the author first.
+
+Publication dates render in UTC so date-only frontmatter agrees between local and CI builds.
 
 **Start from `src/content/blog/example/`.** It is a permanently-drafted
 reference post carrying every frontmatter field, all the Markdown this site
@@ -562,7 +568,7 @@ when editing the styles or build pipeline:
 - Prose uses `overflow-wrap: anywhere` to contain long URLs. Code blocks keep
   `white-space: pre` and horizontal scrolling; no typography or spacing token
   was changed.
-- Tags are validated as URL-safe slugs, publication dates render in UTC, and
+- Tags are validated against a fixed list, publication dates render in UTC, and
   `.env.*` is ignored except for a shareable `.env.example`.
 - `SITE_URL` drives Astro config and generated static `robots.txt`. Naming the
   planned domain before cutover meant no code change was needed when DNS

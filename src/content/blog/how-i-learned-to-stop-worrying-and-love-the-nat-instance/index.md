@@ -2,7 +2,7 @@
 title: "How I learned to stop worrying and love the NAT instance"
 description: "AWS NAT gateway is a managed service that lets private subnets connect to the internet; learn how NAT instances can do the same with over 90% cost savings"
 pubDate: 2024-04-01
-tags: ['how-to', 'aws', 'networking', 'open-source']
+tags: ['aws', 'networking']
 ---
 From a security standpoint, [AWS recommends](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html#subnet-security) putting all subnets that don't need to be accessed from the internet within a private subnet as best practice. However, most applications don't exist in a box, and even if access from the *internet* to the instance isn't needed, it's pretty likely that the *instance* will need to access the internet (e.g. pulling some data, hitting an API, downloading binaries from PYPi, etc.). In these cases a NAT solution is required!
 
