@@ -249,6 +249,12 @@ live URL and listing it in the sitemap — the index and RSS still hide it, so i
 looks hidden while being fully public. This shipped undetected for weeks
 because the site had no posts to expose it.
 
+**Draft images leaked too, until Astro 7.5.** Astro 7.3 emitted the original of
+every image a draft imported, so a draft's screenshots were deployed even
+though it had no page. 7.5 does not, and `check:build` fails if an image in
+`dist/_astro` is used by no page. The repo is public, so a committed draft
+image is still visible on GitHub.
+
 **Colocate post images with the post** and reference them relatively, so content
 moves as a unit. A post with images lives in a folder as `index.md`; the folder
 name becomes the URL, so `blog/my-post/index.md` serves at `/blog/my-post/`. A

@@ -31,6 +31,22 @@ if ([...files].some((file) => /^blog\/example(?:\/|\.html$)/.test(file))) {
 	errors.push('The permanently drafted example has a production route.');
 }
 
+// Astro 7.3 emitted images belonging to drafts, which deployed them publicly.
+const pages = (
+	await Promise.all(
+		[...files]
+			.filter((file) => /\.(?:html|css|xml)$/.test(file))
+			.map((file) => readFile(join(root, file), 'utf8')),
+	)
+).join('\n').replaceAll('&amp;', '&').replaceAll('&#38;', '&');
+for (const file of files) {
+	if (!/^_astro\/.*\.(?:png|jpe?g|webp|avif|gif|svg|tiff?)$/i.test(file)) continue;
+	const name = posix.basename(file);
+	if (![name, encodeURI(name), encodeURIComponent(name)].some((n) => pages.includes(n))) {
+		errors.push(`${file}: image is used by no page; it may belong to a draft.`);
+	}
+}
+
 for (const file of files) {
 	if (!file.endsWith('.html') && !file.endsWith('.xml')) continue;
 	const text = await readFile(join(root, file), 'utf8');
@@ -65,5 +81,5 @@ if (errors.length) {
 	console.error(errors.join('\n'));
 	process.exitCode = 1;
 } else {
-	console.log('check-build: local links and assets resolve; reference draft is excluded.');
+	console.log('check-build: local links and assets resolve; reference draft and its images are excluded.');
 }
