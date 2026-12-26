@@ -2,6 +2,7 @@
 layout: ../layouts/Page.astro
 title: About
 description: Who am I and why does this blog exist?
+hideTitle: true
 ---
 
 My name is Michael McCarthy and I'm a builder and field engineer at Databricks.

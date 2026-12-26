@@ -705,6 +705,15 @@ main {
 	font-weight: 600;
 }
 
+/* Pages in the menu show no heading: the highlighted menu item names them. Their
+   h1 is .sr-only, and content starts where a post's date line would. */
+.page-top {
+	padding-top: var(--space-14);
+}
+.page-top + .post-list > li:first-child > a,
+.page-top + .empty {
+	padding-top: 0;
+}
 .page-head {
 	padding-top: 3.5rem;
 	margin-bottom: 1rem;

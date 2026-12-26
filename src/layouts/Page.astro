@@ -16,10 +16,13 @@ interface Props {
 		/** Optional. Falls back to SITE_DESCRIPTION, and BaseHead omits the
 		 *  description tags entirely if that is blank too. */
 		description?: string;
+		/** For pages in the menu, where the highlighted item already names the
+		 *  page. The h1 stays for screen readers. */
+		hideTitle?: boolean;
 	};
 }
 
-const { title, description } = Astro.props.frontmatter;
+const { title, description, hideTitle } = Astro.props.frontmatter;
 ---
 
 <!doctype html>
@@ -32,8 +35,8 @@ const { title, description } = Astro.props.frontmatter;
 		<Header />
 		<main id="content">
 			<article class="prose">
-				<div class="post-head">
-					<h1>{title}</h1>
+				<div class={hideTitle ? 'page-top' : 'post-head'}>
+					<h1 class:list={{ 'sr-only': hideTitle }}>{title}</h1>
 				</div>
 				<slot />
 			</article>
