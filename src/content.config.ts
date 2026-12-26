@@ -19,6 +19,9 @@ const TAGS = [
 ] as const;
 const MAX_TAGS = 3;
 
+// Search results cut a longer description off.
+const MAX_DESCRIPTION = 155;
+
 // Conventional frontmatter field names, so posts stay portable to any other
 // generator. No issue or series number field — numbered posts were considered
 // and rejected.
@@ -27,7 +30,12 @@ const blog = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
-			description: z.string(),
+			description: z
+				.string()
+				.max(MAX_DESCRIPTION, {
+					error: (issue) =>
+						`${String(issue.input).length} characters; the limit is ${MAX_DESCRIPTION}.`,
+				}),
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			tags: z.array(z.enum(TAGS)).max(MAX_TAGS).default([]),

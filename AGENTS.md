@@ -206,7 +206,7 @@ portable to any other generator:
 
 ```yaml
 title:         # string, required
-description:   # string, required — used for OG and RSS
+description:   # string, required, 155 characters or fewer — lists, OG, RSS
 pubDate:       # date, required
 updatedDate:   # date, optional
 tags:          # string[], default [] — up to three, from TAGS in the schema
