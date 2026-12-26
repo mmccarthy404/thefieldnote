@@ -1,5 +1,5 @@
 ---
-title: "Create a Simple Terraform Project in AWS"
+title: "Create a simple Terraform project in AWS"
 description: "Create a simple Terraform project in AWS where you deploy a simple S3 bucket authenticated by AWS CLI"
 pubDate: 2023-11-19
 updatedDate: 2023-12-03
@@ -363,4 +363,4 @@ If you've come this far congratulations on your first Terraform deployment to AW
 
 This was just a very small sample of what Terraform can do, but you can build a lot on this foundation. It wouldn't be hard for me to change the name of my existing bucket in place. Or even [deploy an *EC2*](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance). All I would have to do is add, update, or delete my resource blocks in `main.tf` and run `terraform apply` again! I'll leave future experimentation as an experiment for the reader.
 
-If you're interested in next steps, I would highly suggest you move forward into my next article, [Setup a Terraform S3 Remote State in AWS](/blog/setup-a-terraform-s3-remote-state-in-aws/)!
+If you're interested in next steps, I would highly suggest you move forward into my next article, [Setup a Terraform S3 remote state in AWS](/blog/setup-a-terraform-s3-remote-state-in-aws/)!

@@ -10,9 +10,9 @@ When creating and deploying infrastructure with Terraform and other IaC tools, i
 
 Setting up a CICD pipeline for Terraform is actually extremely easy, and in this article I'll walk you through setting up your GitHub repo where we'll deploy a simple S3 bucket with GitHub Actions to run our CICD pipeline to AWS. We'll also create GitHub OIDC federated IAM roles to authenticate our CICD pipeline; [best practice](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#bp-users-federation-idp) is to always use IAM roles when authenticating workloads when possible. 
 
-If you need a refresher on Terraform, you should start at [Create a Simple Terraform Project in AWS](/blog/create-a-simple-terraform-project-in-aws/).
+If you need a refresher on Terraform, you should start at [Create a simple Terraform project in AWS](/blog/create-a-simple-terraform-project-in-aws/).
 
-If you haven't setup a Terraform S3 backend yet, start at [Setup a Terraform S3 Remote State in AWS](/blog/setup-a-terraform-s3-remote-state-in-aws/).
+If you haven't setup a Terraform S3 backend yet, start at [Setup a Terraform S3 remote state in AWS](/blog/setup-a-terraform-s3-remote-state-in-aws/).
 
 ## Prerequisites
 
@@ -99,7 +99,7 @@ When you're satisfied with your trust policy click **Next**:
 
 In the next step you'll need to add permissions to the role, and any repo matching your previous trust policy will be able to call whatever underlying AWS API requests within your account, so it's important that you apply least-privilege permissions here.
 
-I'm assigning the custom policy *'terraform-use-case-policy'* that we created previously in [Setup a Terraform S3 Remote State in AWS](/blog/setup-a-terraform-s3-remote-state-in-aws/) with the *Policy JSON* seen below:
+I'm assigning the custom policy *'terraform-use-case-policy'* that we created previously in [Setup a Terraform S3 remote state in AWS](/blog/setup-a-terraform-s3-remote-state-in-aws/) with the *Policy JSON* seen below:
 
 ```json wide
 {
@@ -174,7 +174,7 @@ Now that we have the repo created, let's create some code to put in it. I'll be 
 
 ![Create GitHub files](./create-github-files.png)
 
-Feel free to create these files locally with Git or [GitHub Desktop](https://desktop.github.com/) as well; as long as you can eventually get this all to the *'main'* branch of your new GitHub repo, you'll be good to go! If you're continuing on from  [Setup a Terraform S3 Remote State in AWS](/blog/setup-a-terraform-s3-remote-state-in-aws/) you can push your local code directly to GitHub with Git after you [setup command line authentication](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#authenticating-with-the-command-line). From the working directory of your local project:
+Feel free to create these files locally with Git or [GitHub Desktop](https://desktop.github.com/) as well; as long as you can eventually get this all to the *'main'* branch of your new GitHub repo, you'll be good to go! If you're continuing on from  [Setup a Terraform S3 remote state in AWS](/blog/setup-a-terraform-s3-remote-state-in-aws/) you can push your local code directly to GitHub with Git after you [setup command line authentication](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#authenticating-with-the-command-line). From the working directory of your local project:
 
 ```bash
 git init

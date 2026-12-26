@@ -1,5 +1,5 @@
 ---
-title: "Setup a Terraform S3 Remote State in AWS"
+title: "Setup a Terraform S3 remote state in AWS"
 description: "Create a Terraform project and required infrastructure for a remote S3 backend with state locking (S3 & DynamoDB) in AWS. Apply with the remote backend and observe how the backend infrastructure works together to protect your state"
 pubDate: 2023-12-03
 tags: ['how-to', 'aws', 'identity', 'object-storage', 'nosql', 'iac', 'terraform']
@@ -8,7 +8,7 @@ If you use Terraform in a team or in any serious projects, you can't afford to u
 
 It's not hard at all to create an [S3 remote state](https://developer.hashicorp.com/terraform/language/settings/backends/s3) in AWS and migrate your local state over. At a minimum all you need is a single S3 bucket to hold the state file. We can make this even better adding a single DynamoDB table for state locking, and in this article we'll do just that!
 
-If you've never worked with Terraform before, I would encourage starting with [Create a Simple Terraform Project in AWS](/blog/create-a-simple-terraform-project-in-aws/).
+If you've never worked with Terraform before, I would encourage starting with [Create a simple Terraform project in AWS](/blog/create-a-simple-terraform-project-in-aws/).
 
 ## Prerequisites
 
@@ -23,7 +23,7 @@ This solution creates a local Terraform project and demonstrates apply and destr
 
 ## Step 1: Creating a Terraform Project
 
-In this article we'll focus on an extremely simple project, just a simple S3 bucket, but in practice you can go as complex as you want! If you read my previous article [Create a Simple Terraform Project in AWS](/blog/create-a-simple-terraform-project-in-aws/), you'll notice I'm picking up right where we left off!
+In this article we'll focus on an extremely simple project, just a simple S3 bucket, but in practice you can go as complex as you want! If you read my previous article [Create a simple Terraform project in AWS](/blog/create-a-simple-terraform-project-in-aws/), you'll notice I'm picking up right where we left off!
 
 Locally I'll create a directory to start my Terraform project, here I just name it `terraform-use-case`:
 

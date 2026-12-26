@@ -1,5 +1,5 @@
 ---
-title: "How I Learned to Stop Worrying and Love the NAT Instance"
+title: "How I learned to stop worrying and love the NAT instance"
 description: "AWS NAT gateway is a fully-managed, highly-available, and scalable service that allows instances in your private subnets to connect to the internet, however, high costs associated to the service can be prohibitive to hobbyists. Learn how NAT instances can support non-production hobbyist use cases with greater than 90% cost savings"
 pubDate: 2024-04-01
 tags: ['how-to', 'aws', 'networking', 'open-source']
