@@ -37,3 +37,6 @@ export const SITE_TAGLINE = 'Data and AI notes and learnings from the field';
 export const SITE_DESCRIPTION = 'A collection of notes and learnings focused on Databricks in the life sciences industry, written from the lived experience of a field engineer.';
 
 export const SITE_AUTHOR = 'Michael McCarthy';
+
+/** Shown on Posts and Elsewhere while they have no entries. */
+export const EMPTY_LIST = 'Nothing to see here.';
