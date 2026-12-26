@@ -327,12 +327,6 @@ main {
 .post-meta .dot {
 	opacity: 0.45;
 }
-.prose .post-dek {
-	font-size: 1.05em;
-	color: var(--muted);
-	margin: 0.6em 0 0;
-	line-height: 1.5;
-}
 /* Scoped to outrank `.prose figure` (0,1,1), which is declared later and was
    overriding this to 2em top and bottom. */
 .prose .post-hero {

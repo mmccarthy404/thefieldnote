@@ -11,9 +11,9 @@ heroImage: ./hero.png          # optional, colocated, becomes the og:image
 draft: true                    # a reference file, never publish this
 ---
 
-This first paragraph carries the weight. The `description` above appears as the
-dek under the title and in search results, so it should not simply repeat this
-opening line.
+This first paragraph carries the weight. The `description` above appears in post
+lists, RSS and search results but not on this page, so do not rely on it to
+introduce the post.
 
 ## Headings use sentence case
 

@@ -227,6 +227,10 @@ styles, and the conventions below. Copy the folder, rename it, replace the
 text, delete `draft: true`. Keep it drafted and do not copy its prose into a
 real post — its wording is instructional, not voice (constraint 13).
 
+**The description does not appear on the post itself.** It shows in post lists,
+RSS, search results and link previews. The author removed it from under the
+title because it read as a second opening paragraph.
+
 **Titles and headings use sentence case.** Proper nouns and code identifiers keep their own
 casing — Databricks, Delta Lake, `spark.conf`. Title Case collides with
 lowercase identifiers, which a blog about data tooling hits constantly.
@@ -539,7 +543,7 @@ when editing the styles or build pipeline:
 
 - The common `.prose h1, h2, h3, h4` selector must remain one group. The
   heading-to-bordered-block selector is a separate margin-only rule.
-- Post metadata and description selectors are scoped under `.prose` so the
+- Post metadata selectors are scoped under `.prose` so the
   general paragraph margin does not override their existing margins.
 - Only syntax-token spans get a transparent background. Applying transparency
   to `.astro-code` itself overrides the intended `--code-bg` on `pre`.
