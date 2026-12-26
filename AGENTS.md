@@ -227,7 +227,7 @@ styles, and the conventions below. Copy the folder, rename it, replace the
 text, delete `draft: true`. Keep it drafted and do not copy its prose into a
 real post — its wording is instructional, not voice (constraint 13).
 
-**Titles use sentence case.** Proper nouns and code identifiers keep their own
+**Titles and headings use sentence case.** Proper nouns and code identifiers keep their own
 casing — Databricks, Delta Lake, `spark.conf`. Title Case collides with
 lowercase identifiers, which a blog about data tooling hits constantly.
 
@@ -237,7 +237,10 @@ run `h2` and `h3`; below `h3` the scale stops signalling hierarchy.
 **Keep code lines to 80 characters or fewer.** Blocks hold 81 at the current
 15px code size, and `npm run check` fails the build on anything longer — see
 Code width under Open questions for the derivation. Always label the fence
-language; an unlabelled block renders as plain text.
+language; an unlabelled block renders as plain text. If a line cannot be
+broken without changing what it says, such as an ARN in JSON or captured terminal
+output, mark the block `wide` after the language (```` ```json wide ````) and it
+scrolls. Reformat first; that is the exception.
 
 Filter `draft: true` out of the blog index, RSS, and sitemap in production while
 keeping drafts visible in `astro dev`.
@@ -587,8 +590,11 @@ Regenerate the `.ico` after any change to the SVG. `sharp` is already a
 dependency and emits PNGs; the ICO container is a 6-byte header plus one 16-byte
 directory entry per image, then the PNG payloads.
 
-**The site has no published posts.** That is intentional — The Field Note
-starts empty. The collection holds one permanently-drafted reference post,
+**The first posts came from the old site.** Five AWS and Terraform posts from
+`aheadinthecloud.com`, written by the author in 2023–2024, were moved here in
+December 2026 with their original dates and the same `/blog/<slug>/` paths, so
+the old domain can redirect path for path. Do not rename those folders. The
+collection also holds one permanently-drafted reference post,
 `src/content/blog/example/`, which is excluded from production builds and the
 sitemap; see Content conventions.
 
@@ -629,10 +635,8 @@ use. A naked link to raw XML reads as a broken page to anyone who does not
 already know what a feed is. If it is ever surfaced again, style the feed with
 XSLT or link to an explainer page — do not point a nav item at `rss.xml`.
 
-**Explicitly out of scope:** migrating posts from the old `aheadinthecloud`
-site. The Field Note starts empty. Do not propose importing old content or
-building slug-preservation and redirect machinery — there is nothing to
-preserve. May be revisited later.
+**Old site:** `aheadinthecloud.com` is to be retired and redirected here. Keep
+that domain registered, since the redirects depend on it.
 
 ---
 

@@ -25,6 +25,11 @@
  * by the `ui-monospace` fallback, and `String.length` counting UTF-16 code
  * units, so an astral-plane character counts as two. All three under-report
  * rather than over-report, so the check stays conservative.
+ *
+ * A block whose long lines cannot be broken without changing what they say, such
+ * as an ARN in JSON or captured terminal output, opts out with `wide` after the
+ * language: ```json wide. It scrolls sideways. Reformat first; this is the
+ * exception.
  */
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
@@ -44,6 +49,7 @@ async function markdownFiles(dir) {
 
 let failures = 0;
 let blocks = 0;
+let wideBlocks = 0;
 
 let files = [];
 try {
@@ -57,6 +63,7 @@ for (const file of files) {
 	const lines = (await readFile(file, 'utf8')).split('\n');
 	let inFence = false;
 	let fence = '';
+	let wide = false;
 	lines.forEach((line, i) => {
 		const match = line.match(/^(\s*)(`{3,}|~{3,})/);
 		if (match) {
@@ -64,13 +71,15 @@ for (const file of files) {
 			if (!inFence) {
 				inFence = true;
 				fence = marker;
+				wide = /\swide\s*$/.test(line);
+				if (wide) wideBlocks++;
 				blocks++;
 			} else if (marker[0] === fence[0] && marker.length >= fence.length) {
 				inFence = false;
 			}
 			return;
 		}
-		if (inFence && line.length > MAX_CHARS) {
+		if (inFence && !wide && line.length > MAX_CHARS) {
 			failures++;
 			console.error(
 				`${relative('.', file)}:${i + 1}  ${line.length} chars (max ${MAX_CHARS})\n` +
@@ -85,4 +94,4 @@ if (failures > 0) {
 	console.error('Reformat the snippet — e.g. `black -l 80` — or shorten the line.');
 	process.exit(1);
 }
-console.log(`check-code-width: ${blocks} code block(s) in ${files.length} file(s), all within ${MAX_CHARS}.`);
+console.log(`check-code-width: ${blocks} code block(s) in ${files.length} file(s), all within ${MAX_CHARS} except ${wideBlocks} marked wide.`);
