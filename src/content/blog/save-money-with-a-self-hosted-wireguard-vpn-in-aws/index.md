@@ -4,6 +4,9 @@ description: "Self-hosting a WireGuard VPN is a simple way to provide VPN access
 pubDate: 2024-08-20
 tags: ['aws', 'networking', 'cost']
 ---
+
+*This post was originally published to aheadinthecloud.com and moved here as is.*
+
 In my previous blog post, I walked through [how to set up a NAT instance as a cheaper alternative to a NAT gateway](/blog/how-i-learned-to-stop-worrying-and-love-the-nat-instance/). This solution enabled the instances in your private subnets to access resources on the internet, with a cost savings of over 90%! Well, I'm here today to tell you that that's only half the battle; a NAT solution will enable traffic *out* of your private subnets, but you need a VPN solution to enable traffic *in*. And I'm happy to say that I have another self-hosted solution that will save you over 97% compared to the AWS managed offerings!
 
 The AWS managed solution to connect to your AWS resources through VPN is the [AWS Client VPN](https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html), which offers high availability and elasticity, multiple authentication options, and deep integrations with existing AWS service all in a fully-managed package; unfortunately, these features come with a [price tag](https://aws.amazon.com/vpn/pricing/) of \$0.10 associated subnet per hour *plus* \$0.05 per connection per hour, which is \$0.15 per hour *minimum*.

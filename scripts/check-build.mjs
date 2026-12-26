@@ -57,6 +57,15 @@ for (const file of files) {
 	const pagePath = '/' + file.replace(/index\.html$/, '');
 	// Astro emits quoted attributes. Match actual tags, not escaped code examples.
 	const html = text.replace(/<!--[\s\S]*?-->/g, '');
+	// The caption selector ignores plain text, so a paragraph after an image whose
+	// only element is one <em> is styled as a caption even when it is not one.
+	for (const [, body] of html.matchAll(/<p>\s*<img\b[^>]*>\s*<\/p>\s*<p>([\s\S]*?)<\/p>/g)) {
+		const elements = body.match(/<[a-z][^>]*>/gi) ?? [];
+		const isCaption = /^\s*<em>[^<]*<\/em>\s*$/.test(body);
+		if (elements.length === 1 && elements[0] === '<em>' && !isCaption) {
+			errors.push(`${file}: this paragraph would display as a caption; end it with <wbr>: ${body.slice(0, 60)}`);
+		}
+	}
 	for (const tag of html.matchAll(/<(?:a|link|img|script|source)\b[^>]*>/gi)) {
 		for (const attr of tag[0].matchAll(/\s(?:href|src)=(?:"([^"]*)"|'([^']*)')/gi)) {
 			const value = (attr[1] ?? attr[2]).replaceAll('&amp;', '&');

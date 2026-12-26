@@ -3,6 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import TagIndex from '../components/TagIndex.astro';
 import { EMPTY_LIST, SITE_TITLE } from '../consts';
 import { getPublishedPosts, postPath } from '../lib/posts';
 
@@ -21,6 +22,7 @@ const posts = await getPublishedPosts();
 			<div class="page-top">
 				<h1 class="sr-only">Blog</h1>
 			</div>
+			<TagIndex />
 			{
 				posts.length === 0 ? (
 					<p class="empty">{EMPTY_LIST}</p>

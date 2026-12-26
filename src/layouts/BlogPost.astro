@@ -5,11 +5,25 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import { postPath } from '../lib/posts';
 
-type Props = CollectionEntry<'blog'>['data'];
+type Props = CollectionEntry<'blog'>['data'] & {
+	previous?: CollectionEntry<'blog'>;
+	next?: CollectionEntry<'blog'>;
+};
 
-const { title, description, pubDate, updatedDate, heroImage, tags, draft, canonicalUrl } =
-	Astro.props;
+const {
+	title,
+	description,
+	pubDate,
+	updatedDate,
+	heroImage,
+	tags,
+	draft,
+	canonicalUrl,
+	previous,
+	next,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -69,6 +83,24 @@ const { title, description, pubDate, updatedDate, heroImage, tags, draft, canoni
 								<a href={`/tags/${tag}/`}>{tag}</a>
 							))}
 						</div>
+					)
+				}
+				{
+					(previous || next) && (
+						<nav class="post-nav" aria-label="More posts">
+							{previous && (
+								<a href={postPath(previous)} rel="prev">
+									<span class="post-nav-label"><span aria-hidden="true">← </span>Previous</span>
+									{previous.data.title}
+								</a>
+							)}
+							{next && (
+								<a class="post-nav-next" href={postPath(next)} rel="next">
+									<span class="post-nav-label">Next<span aria-hidden="true"> →</span></span>
+									{next.data.title}
+								</a>
+							)}
+						</nav>
 					)
 				}
 			</article>

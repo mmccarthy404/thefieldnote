@@ -4,6 +4,9 @@ description: "Create a Terraform project and required infrastructure for a remot
 pubDate: 2023-12-03
 tags: ['aws', 'terraform']
 ---
+
+*This post was originally published to aheadinthecloud.com and moved here as is.*
+
 If you use Terraform in a team or in any serious projects, you can't afford to use the default [local backend](https://developer.hashicorp.com/terraform/language/settings/backends/local). Aside from the impracticalities that come about trying to hypothetically share a local backend across a development team, you'll constantly run the risk of your state being accidentally deleted, and in larger Terraform projects, that means that hundreds of resources could get orphaned across your AWS account(s), requiring manual deletion. And believe me, I can tell you from experience it's not fun...
 
 It's not hard at all to create an [S3 remote state](https://developer.hashicorp.com/terraform/language/settings/backends/s3) in AWS and migrate your local state over. At a minimum all you need is a single S3 bucket to hold the state file. We can make this even better adding a single DynamoDB table for state locking, and in this article we'll do just that!

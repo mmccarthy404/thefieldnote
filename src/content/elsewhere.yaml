@@ -13,3 +13,11 @@
   outlet: Databricks Blog
   pubDate: 2026-11-17
   coauthors: [Lily Goldstein, Douglas Moore, Umair Khalid, Brian Warwick]
+
+# Written by AWS; the author is interviewed in it. The page gives only the year,
+# so the date is when AWS added it to its customer stories directory.
+- id: aws-biontech-case-study
+  title: BioNTech Accelerates Data Processing for Proteomics Workflows by 500x Using AWS
+  url: https://aws.amazon.com/solutions/case-studies/biontech-case-study/
+  outlet: AWS Case Study
+  pubDate: 2023-12-23
