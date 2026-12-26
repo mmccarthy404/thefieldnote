@@ -3,7 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { SITE_TITLE } from '../consts';
+import { EMPTY_LIST, SITE_TITLE } from '../consts';
 import { getPublishedPosts, postPath } from '../lib/posts';
 
 const posts = await getPublishedPosts();
@@ -18,10 +18,12 @@ const posts = await getPublishedPosts();
 		<a class="skip-link" href="#content">Skip to content</a>
 		<Header />
 		<main id="content" class="wrap">
-			<h1 class="sr-only">{SITE_TITLE}</h1>
+			<div class="page-head">
+				<h1>Posts</h1>
+			</div>
 			{
 				posts.length === 0 ? (
-					<p class="empty">No posts.</p>
+					<p class="empty">{EMPTY_LIST}</p>
 				) : (
 					<ul class="post-list">
 						{posts.map((post) => (

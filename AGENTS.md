@@ -436,37 +436,36 @@ All coloured **text** uses `--accent`, `light-dark(#007f4e, #169b62)`.
 
 **One hex cannot serve both modes.** This was re-derived numerically and is
 arithmetic, not preference. `#169B62` has luminance 0.245; a colour passing
-4.5:1 against both the light and dark papers would need luminance ≤0.172 and
-≥0.213 at once. No colour of any hue can. Even pure white and pure black do not
+4.5:1 against both the light and dark papers would need luminance ≤0.167 and
+≥0.214 at once. No colour of any hue can. Even pure white and pure black do not
 admit one. **Do not try to "simplify" the pair.**
 
 There is one legitimate route to the raw hex in light mode, unused so far:
-WCAG's large-text floor is 3:1 at 24px+, and `#169B62` on the paper is 3.38:1.
+WCAG's large-text floor is 3:1 at 24px+, and `#169B62` on the paper is 3.30:1.
 The scale runs h1 37 / h2 30 / h3 24, so **the brand hex is already legal on
 every heading in light mode**. `h4` at 18px is not eligible.
 
-**Light paper is slightly warm, by the author's choice (December 2026).** `--bg`
-is `#faf9f6`, with `--code-bg` `#f4f3ef` and `--rule` `#d3d1c9` on the same
-91–95° hue. That is the launch value. It was moved to a green-tinted `#f7faf8`
-in September so every neutral shared the brand hue, on the grounds that the
-swap was below the just-noticeable threshold; the author noticed it and
-disliked it. **Do not move it back for the sake of a uniform rule.** Lightness
-was held, so contrast barely moved. A creamier `#faf6ef` was compared at the
-same time and not chosen.
+**Neutrals are paper and ink, by the author's choice (December 2026).** Every
+neutral in both modes sits on one warm cream hue, about 80°, so the brand green
+is the only green on the page. The aim is a notebook: `--bg` is `#faf6ef` in
+light mode and a warm charcoal, `#191714`, in dark.
 
-Every other neutral — ink, `--muted` and all dark-mode values — sits on the
-brand hue (157.9° nominal) with chroma scaled down: roughly an eighth for marks
-that carry weight, a twentieth for fills.
+Until then the neutrals were tinted with the brand hue (157.9°). The reasoning
+was that the tint sat below the just-noticeable threshold; the author noticed it
+and found it sickly. **Do not tint neutrals green again.** The green and the
+considered-then-dropped `#FF883E` are both Irish flag colours. Orange tints were
+compared as backgrounds and read as peach or pink rather than paper.
 
-Below about chroma 0.010 the hue is bookkeeping: one 8-bit step swings it by
-tens of degrees, which is why some tokens read 152–165° rather than 157.9°.
+Lightness was held when the hue moved, so contrast barely changed. At these
+chromas one 8-bit step swings the hue by several degrees, which is why the
+tokens measure 67–85° rather than exactly 80°.
 
 **`::selection` pins `color`, not just a background.** The tint alone drops
-everything but body text under 4.5:1 while selected — links to 3.75, `--muted`
-to 3.82, code comments to 3.56. That is not fixable by picking a different
+everything but body text under 4.5:1 while selected — links to 3.68, `--muted`
+to 3.77, code comments to 3.55. That is not fixable by picking a different
 tint: the paper is already near the top of the luminance scale, so any visible
 highlight of any hue does it. Setting `color: var(--fg)` forces selected runs
-to 11.89:1. Cost: selected code loses its syntax colours while selected.
+to 11.66:1. Cost: selected code loses its syntax colours while selected.
 
 **Interactive elements follow two rules, no exceptions.** Links that must
 identify themselves inside running text — `.prose a` only — carry colour *and*
@@ -493,7 +492,7 @@ are text, so 4.5:1 applies, and most popular themes miss badly in light mode —
 Solarized bottoms out at 2.38:1, One Light 2.29:1, Catppuccin Latte 2.65:1,
 Vitesse 2.08:1. This pair reaches 4.48:1 worst case light, 8.92:1 dark. The
 light `--code-bg` is a shade lighter than first picked specifically so the
-weakest token (comments) clears 4.5:1 at 4.54:1. Astro's config schema drops
+weakest token (comments) clears 4.5:1 at 4.52:1. Astro's config schema drops
 Shiki's `colorReplacements`, so that is the only lever available.
 
 **Captions** use the plugin-free pattern: a Markdown image followed by an
@@ -504,10 +503,10 @@ colocation. MDX components are ruled out by constraint 6.
 **Still open, deliberately.** Line length was pinned at 72ch during the scale
 tournament so it never got its own blind test. The code fill was chosen in
 round one at the old scale and never compared head-to-head against a neutral
-fill — though note it now measures 1.05:1 against the paper, so it is barely a
+fill — though note it now measures 1.03:1 against the paper, so it is barely a
 fill at all and the block is delimited mostly by its border. It has almost
 no room to go darker without pushing the weakest syntax token (comments,
-4.54:1) under the floor. Both are better judged against real posts.
+4.52:1) under the floor. Both are better judged against real posts.
 
 ## Current status
 
