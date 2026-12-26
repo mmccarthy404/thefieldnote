@@ -23,7 +23,7 @@
   },
   "allowScripts": {
     "esbuild": true,
-    "workerd@1.20260907.1": true
+    "workerd@1.20261217.1": true
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

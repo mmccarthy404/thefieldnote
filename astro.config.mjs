@@ -30,7 +30,7 @@ export default defineConfig({
       // at 4.48:1 against the original code fill — short by 0.02. Astro's
       // config schema drops Shiki's `colorReplacements`, so that is fixed
       // from the other side instead: --code-bg in global.css is a shade
-      // lighter than first chosen, which clears it at 4.57:1. Comments are
+      // lighter than first chosen, which clears it at 4.54:1. Comments are
       // the token people most need to read, so it was worth the adjustment.
       themes: {
         light: 'github-light-high-contrast',

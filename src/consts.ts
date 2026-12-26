@@ -4,7 +4,8 @@
 
 export const SITE_TITLE = 'The Field Note';
 
-// Deliberately keep the planned domain canonical before the author-led cutover.
+// Live since 2026-09-26. Drives canonical URLs, OpenGraph, the feed, the
+// sitemap and robots.txt.
 export const SITE_URL = 'https://thefieldnote.dev';
 
 /**

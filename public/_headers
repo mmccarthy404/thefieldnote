@@ -1,0 +1,12 @@
+# Parsed by Cloudflare's static-assets runtime, like _redirects; never served.
+#
+# Everything under /_astro/ has a content hash in its filename, so a changed
+# file is a new URL and the old one can be cached forever. Without this,
+# browsers revalidate the fonts and stylesheet on every page view.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
