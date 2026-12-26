@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Conventional frontmatter field names, so posts stay portable to any other
@@ -22,4 +22,17 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+// Articles the author published on other sites. Links only: the text lives with
+// its publisher and is never copied here.
+const elsewhere = defineCollection({
+	loader: file('./src/content/elsewhere.yaml'),
+	schema: z.object({
+		title: z.string(),
+		url: z.url(),
+		outlet: z.string(),
+		pubDate: z.coerce.date(),
+		coauthors: z.array(z.string()).default([]),
+	}),
+});
+
+export const collections = { blog, elsewhere };

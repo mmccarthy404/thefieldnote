@@ -249,6 +249,12 @@ live URL and listing it in the sitemap — the index and RSS still hide it, so i
 looks hidden while being fully public. This shipped undetected for weeks
 because the site had no posts to expose it.
 
+**Draft images leaked too, until Astro 7.5.** Astro 7.3 emitted the original of
+every image a draft imported, so a draft's screenshots were deployed even
+though it had no page. 7.5 does not, and `check:build` fails if an image in
+`dist/_astro` is used by no page. The repo is public, so a committed draft
+image is still visible on GitHub.
+
 **Colocate post images with the post** and reference them relatively, so content
 moves as a unit. A post with images lives in a folder as `index.md`; the folder
 name becomes the URL, so `blog/my-post/index.md` serves at `/blog/my-post/`. A
@@ -258,6 +264,12 @@ responsive `srcset`, intrinsic width/height and lazy loading. A 5.8KB test PNG
 was served at 632 bytes. Files in `public/` are copied verbatim and get none of
 it.
 
+**Articles published on other sites go in `src/content/elsewhere.yaml`** and are
+listed at `/elsewhere/`. One entry each: title exactly as published, URL,
+outlet, date, co-authors. Links only — never repost the text. They stay out of
+Posts, RSS and tags because they are co-authored and sit on an employer's site,
+while the about page says everything here is handwritten and personal opinion.
+
 ## Page format — `.md` or `.astro`
 
 - **`.md` in `src/pages/`** for standalone prose with a `layout:` pointing at
@@ -266,6 +278,7 @@ it.
   related Markdown files that share a similar structure".
 - **A content collection** for files sharing a schema — the blog.
 - **`.astro`** for anything that generates pages from data: `index.astro`,
+  `elsewhere.astro`,
   `tags/[tag].astro`, `blog/[...slug].astro`. A dynamic route cannot be
   Markdown.
 
@@ -277,6 +290,11 @@ Two things depend on this and are easy to break:
 - `src/pages/*.md` gets **no schema validation**. A mistyped frontmatter key
   fails silently rather than erroring. Acceptable at two pages; if standalone
   pages reach five or six, move them into their own collection with a schema.
+
+**Response headers belong in `public/_headers`.** Hashed files under `/_astro/`
+are cached for a year; everything else keeps Cloudflare's default revalidation.
+Three basic security headers apply site-wide. There is no Content-Security-Policy:
+Astro's font styles are inline, so one would need per-build hashes.
 
 **Redirects belong in `public/_redirects`, not in a page.** Cloudflare's
 static-asset runtime parses that file and issues real HTTP 301s; the file is
@@ -427,24 +445,28 @@ WCAG's large-text floor is 3:1 at 24px+, and `#169B62` on the paper is 3.38:1.
 The scale runs h1 37 / h2 30 / h3 24, so **the brand hex is already legal on
 every heading in light mode**. `h4` at 18px is not eligible.
 
-Every neutral sits on the brand hue (157.9° nominal) with chroma scaled down —
-roughly an eighth for marks that carry weight, a twentieth for fills. Paper and
-ink were moved onto that hue too: they previously sat at 91° and 258°, so the
-site changed temperature between light and dark. Lightness was held, so
-contrast did not move. Note the swap is **below the just-noticeable threshold**
-(ΔE 0.004–0.010 in OKLab) — it buys a rule with no exception, not a visible
-change. If a genuinely warm paper is ever wanted, it needs roughly three times
-the chroma, around `#faf6ef`, and that is a real aesthetic decision.
+**Light paper is slightly warm, by the author's choice (December 2026).** `--bg`
+is `#faf9f6`, with `--code-bg` `#f4f3ef` and `--rule` `#d3d1c9` on the same
+91–95° hue. That is the launch value. It was moved to a green-tinted `#f7faf8`
+in September so every neutral shared the brand hue, on the grounds that the
+swap was below the just-noticeable threshold; the author noticed it and
+disliked it. **Do not move it back for the sake of a uniform rule.** Lightness
+was held, so contrast barely moved. A creamier `#faf6ef` was compared at the
+same time and not chosen.
+
+Every other neutral — ink, `--muted` and all dark-mode values — sits on the
+brand hue (157.9° nominal) with chroma scaled down: roughly an eighth for marks
+that carry weight, a twentieth for fills.
 
 Below about chroma 0.010 the hue is bookkeeping: one 8-bit step swings it by
 tens of degrees, which is why some tokens read 152–165° rather than 157.9°.
 
 **`::selection` pins `color`, not just a background.** The tint alone drops
-everything but body text under 4.5:1 while selected — links to 3.52, `--muted`
-to 3.81, code comments to 3.72. That is not fixable by picking a different
+everything but body text under 4.5:1 while selected — links to 3.75, `--muted`
+to 3.82, code comments to 3.56. That is not fixable by picking a different
 tint: the paper is already near the top of the luminance scale, so any visible
 highlight of any hue does it. Setting `color: var(--fg)` forces selected runs
-to 11.92:1. Cost: selected code loses its syntax colours while selected.
+to 11.89:1. Cost: selected code loses its syntax colours while selected.
 
 **Interactive elements follow two rules, no exceptions.** Links that must
 identify themselves inside running text — `.prose a` only — carry colour *and*
@@ -471,7 +493,7 @@ are text, so 4.5:1 applies, and most popular themes miss badly in light mode —
 Solarized bottoms out at 2.38:1, One Light 2.29:1, Catppuccin Latte 2.65:1,
 Vitesse 2.08:1. This pair reaches 4.48:1 worst case light, 8.92:1 dark. The
 light `--code-bg` is a shade lighter than first picked specifically so the
-weakest token (comments) clears 4.5:1 at 4.57:1. Astro's config schema drops
+weakest token (comments) clears 4.5:1 at 4.54:1. Astro's config schema drops
 Shiki's `colorReplacements`, so that is the only lever available.
 
 **Captions** use the plugin-free pattern: a Markdown image followed by an
@@ -483,10 +505,9 @@ colocation. MDX components are ruled out by constraint 6.
 tournament so it never got its own blind test. The code fill was chosen in
 round one at the old scale and never compared head-to-head against a neutral
 fill — though note it now measures 1.05:1 against the paper, so it is barely a
-fill at all and the block is delimited mostly by its border. It cannot be
-darkened more than about 2 OKLCH lightness points without pushing the weakest
-syntax token (comments, 4.57:1) under the floor. Both are better judged against
-real posts.
+fill at all and the block is delimited mostly by its border. It has almost
+no room to go darker without pushing the weakest syntax token (comments,
+4.54:1) under the floor. Both are better judged against real posts.
 
 ## Current status
 
@@ -688,12 +709,6 @@ measure sets how wide code can be, and the fill cannot be judged until the
 block has a visible edge. Raise them once a few posts exist; do not change
 either unilaterally.
 
-**Warm paper.** Paper and ink now sit on the brand hue, which is invisible
-(ΔE < 0.01) but makes the neutral rule exceptionless. A visibly warm, printed
-paper is a legitimate alternative and would need roughly three times the
-chroma, around `#faf6ef` — a real change, unlike the one already made. Raise
-it against a real post; do not change unilaterally.
-
 **Styling approach — decided.** Plain CSS with custom properties, no Tailwind
 and no component library. One stylesheet, `src/styles/global.css`, driven
 entirely by tokens. This followed from the visual direction rather than
@@ -712,8 +727,8 @@ whole reason it was left pointing at a domain that still served Squarespace.
 
 The shape of the setup, so it is not rediscovered:
 
-- **Registrar:** Squarespace until 2026-10-14, then Porkbun. Registration only —
-  DNS does not move with it.
+- **Registrar:** Porkbun, transferred from Squarespace in December 2026.
+  Registration only — DNS does not move with it.
 - **DNS:** Cloudflare zone `thefieldnote.dev`, nameservers `kami` and
   `nitin.ns.cloudflare.com`. The records exist nowhere else.
 - **Apex:** bound to the `thefieldnote` Worker as a **custom domain**, not a
@@ -735,26 +750,14 @@ The shape of the setup, so it is not rediscovered:
   deployed version, including one that still rendered Astro's sample template.
   Disabling them does not delete versions, which remain available for rollback.
 
-**DNSSEC is off deliberately until after the registrar transfer.** It was
-enabled at Squarespace, and turning it off is what takes a domain down: the zone
-is unsigned the moment the switch flips while the registry keeps publishing the
-DS record, so every validating resolver returns SERVFAIL until the DS clears.
-That outage window opens at the click, not at the nameserver change. The order
-is therefore: remove DNSSEC, confirm the DS is actually gone from the registry,
-and only then touch nameservers. In practice Squarespace cleared it in minutes
-against a stated ceiling of 48 hours.
+**DNSSEC is on, since 2026-12-26.** Cloudflare signs the zone and the matching
+DS record (key tag 2371, algorithm 13) is held at Porkbun.
 
-Remaining, author-driven:
-
-1. After **2026-10-14**, unlock `clientTransferProhibited` at Squarespace and
-   transfer the registration to Porkbun. The 60-day ICANN lock dates from
-   registration on 2026-08-15. Do not edit registrant contact details before
-   then — a registrant change can start a fresh 60-day lock.
-2. **Confirm the nameservers are still Cloudflare's once the transfer lands.**
-   The DNS records live only in Cloudflare, so nameservers reset to Porkbun's
-   would take the site down immediately.
-3. Then re-enable DNSSEC, at Cloudflare, adding the DS record it issues at
-   Porkbun. Not while a transfer is pending.
+**If DNSSEC is ever turned off, order matters.** The zone is unsigned the
+moment the switch flips while the registry keeps publishing the DS record, so
+every validating resolver returns SERVFAIL until the DS clears. Remove the DS
+at the registrar, confirm it is gone from the registry, and only then disable
+signing or touch nameservers.
 
 Attaching an apex domain requires the zone to live on the same Cloudflare
 account; there is no supported ALIAS/ANAME-from-elsewhere path. This was

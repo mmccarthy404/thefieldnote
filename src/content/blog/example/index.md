@@ -30,7 +30,7 @@ Below h3 the scale stops signalling hierarchy.
 
 ## Links
 
-Internal links are relative: [the about page](/about) or
+Internal links are relative: [the about page](/about/) or
 [a tag page](/tags/databricks/). External ones are ordinary URLs, like
 [the Astro docs](https://docs.astro.build/). Both render green and underlined,
 and thicken on hover.
@@ -40,7 +40,7 @@ and thicken on hover.
 Unordered, for things with no sequence:
 
 - A point
-- Another point, which can contain `inline code` or [a link](/about)
+- Another point, which can contain `inline code` or [a link](/about/)
 - A third
 
 Ordered, when sequence matters:

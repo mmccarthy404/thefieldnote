@@ -4,8 +4,7 @@ Personal technical blog. Practical observations from day-to-day work:
 Databricks, data infrastructure, ML infrastructure, and things that break in
 production.
 
-- **Live:** https://thefieldnote.mmccarthy404.workers.dev
-- **Domain:** thefieldnote.dev — registered, not yet cut over
+- **Live:** https://thefieldnote.dev
 
 ## Stack
 
