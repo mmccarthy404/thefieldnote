@@ -17,11 +17,11 @@ There's a few things you'll need before you walk through this solution:
 1. An AWS account with the ability to create resources in IAM, S3, and DynamoDB
 3. A local development environment (Mac OS, Windows, or Linux) with AWS CLI and Terraform installed
 
-## Solution Overview
+## Solution overview
 
 This solution creates a local Terraform project and demonstrates apply and destroy actions using a local state. Required infrastructure for a Terraform S3 remote state is manually provisioned in AWS including a versioned S3 bucket and a DynamoDB table. An IAM policy used to provision the state is updated with least-privilege permissions. The local Terraform project is integrated with the remote state infrastructure though creation and configuration of a `backend` block in Terraform. Finally, the Terraform project is deployed to AWS and the remote state infrastructure is observed to show the new state file and state lock. 
 
-## Step 1: Creating a Terraform Project
+## Step 1: Creating a Terraform project
 
 In this article we'll focus on an extremely simple project, just a simple S3 bucket, but in practice you can go as complex as you want! If you read my previous article [Create a simple Terraform project in AWS](/blog/create-a-simple-terraform-project-in-aws/), you'll notice I'm picking up right where we left off!
 
@@ -100,7 +100,7 @@ main.tf  terraform.tfstate  terraform.tfstate.backup
 
 `terraform .tfstate` is your actual state, and `terraform.tfstate.backup` is the backup of that state. You'll find the information about all Terraform-managed resources in these two files, and the state file is what Terraform uses as it's source of truth as far as ownership goes.
 
-## Step 2: Create S3 Backend Infrastructure
+## Step 2: Create S3 backend infrastructure
 
 The Terraform S3 backend does two things really well:
 
@@ -162,7 +162,7 @@ Now before we actually use these new resources for our S3 backend, let's make su
 
 You'll notice a few major changes in the above IAM policy JSON. Majorly, I created two new statements in the policy, `AllowS3` and `AllowDynamoDB`. The `AllowS3` gives any IAM user, group, or role it's assigned to permissions to execute the `s3:ListBucket`, `s3:GetObject`, `s3:PutObject`, and `s3:DeleteObject` API calls against the bucket `arn:aws:s3:::demo-aheadinthecloud-state` or bucket objects `arn:aws:s3:::demo-aheadinthecloud-state/*` (note these are separate resources). Similarly, the `AllowDynamoDB` statement allows required actions against our recently created DynamoDB bucket. `AllowUseCase` exists just for the API calls required for your unique use case. You can include anything needed in the `Actions` list, but we only need `s3:*` for our mini use case of deploying a single S3.
 
-## Step 3: Integrating S3 Backend
+## Step 3: Integrating S3 backend
 
 Finally we can integrate our Terraform project with the S3 backend. This is as simple as adding a new [`backend`](https://developer.hashicorp.com/terraform/language/settings/backends/configuration#using-a-backend-block) block with our S3 backend configuration into the `terraform` block of our `main.tf`:
 
@@ -223,7 +223,7 @@ rerun this command to reinitialize your working directory. If you forget, other
 commands will detect it and remind you to do so if necessary.
 ```
 
-## Step 4: Apply with S3 Backend
+## Step 4: Apply with S3 backend
 
 Now when we run `apply`, we'll be storing our state in our remote state bucket:
 

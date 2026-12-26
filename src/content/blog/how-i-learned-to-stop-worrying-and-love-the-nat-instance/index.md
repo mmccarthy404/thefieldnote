@@ -16,11 +16,11 @@ A few things you should have before starting this solution:
 1. AWS CLI and console access to an AWS account with permissions to create EC2 and VPC resources
 2. An existing VPC in said AWS account with at least one public and one private subnet
 
-## Solution Overview
+## Solution overview
 
 In short, we'll deploy the fck-nat AMI in an Auto Scaling group (ASG) of one, giving us a NAT instance with rudimentary disaster recovery at a fraction of the cost of a gateway! The launch template used in the ASG leverages a shared ENI for consistent routing and failover during disaster recovery.
 
-## Step 1: Create Security Group
+## Step 1: Create security group
 
 To start things off we'll create a security group, which will control ingress and egress traffic for our NAT instance. It's a pretty simple step, but needs to be done beforehand so that it can be attached to appropriate steps.
 
@@ -30,7 +30,7 @@ In the AWS console go to **EC2 > Security Groups > Create security group** and f
 
 Here I allow all ingress traffic from my VPC, with the primary CIDR 10.0.0.0/16. Make sure that you customize this with your own CIDR range. The egress traffic is allowed out to any destination. These two rules together would allow any instance in my VPC to reach anything on the internet through the NAT instance! Click **Create security group** to finish this step of the solution.
 
-## Step 2: Create Elastic Network Interface
+## Step 2: Create elastic network interface
 
 Since this is a networking project, let's start things off by creating an [elastic network interface (ENI)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html)!  An ENI is a logical representation of a networking card in a VPC, ENI's can be associated to public/private IP addresses, and can be directly associated to EC2s. In a way, ENIs let you decouple EC2s from network routing, and will allow automatic failover if our NAT instance needs to be recreated by the ASG due to a failed health check.
 
@@ -44,7 +44,7 @@ There's actually one more step required to finish the ENI. Once created, check t
 
 ![Create elastic network interface](./disable-source-destination-check.png)
 
-## Step 3: Update Private Subnet Route Table(s)
+## Step 3: Update private subnet route table(s)
 
 Now in AWS, the [route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html) are the rules that dictate how traffic is routed within your subnets. Subnets are associated to route tables in a many-to-one; a single route table can be associated to multiple subnets, but a single subnet is always associated to a single route table. While route tables can have multiple routes, traffic is generally routed using the most specific route that matches the traffic (e.g. 10.10.2.15/32 has priority over 10.10.2.0/24).
 
@@ -60,7 +60,7 @@ If you go back now you'll see your new route displayed at the top of your route 
 
 ![Blackhole](./blackhole.png)
 
-## Step 4: Create Launch Template
+## Step 4: Create launch template
 
 Before we create our NAT instance in our future ASG, we need to specify the EC2 configuration required for the NAT instance as a [launch template](https://docs.aws.amazon.com/autoscaling/ec2/userguide/launch-templates.html). This is where we specify and tie together instance details for our AMI ID, instance type, and ENI.
 
@@ -76,7 +76,7 @@ Finally in **Network settings > Advanced network configuration**, click **Add ne
 
 ![Create launch template](./create-launch-template.png)
 
-## Step 5: Create Auto Scaling Group
+## Step 5: Create Auto Scaling group
 
 Finally we'll bring everything together, creating an ASG which will create and manage our NAT instance for us! Unfortunately, AWS currently does not allow us to specify a launch template specifying an ENI ID through the console, so this is the only step of the process requiring the AWS CLI... 
 

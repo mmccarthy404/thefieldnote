@@ -18,11 +18,11 @@ Just a few simple requirements before starting:
 2. An existing VPC in said AWS account with at least one public and one private subnet
 3. A local environment with permissions to install and run a WireGuard interface 
 
-## Solution Overview
+## Solution overview
 
 This is a simple manual setup of WireGuard VPN running in an on demand t4g.nano EC2 instance. We'll launch the EC2 in a public subnet and access the instance directly with SSH. From within the instance we'll download and configure the WireGuard interface as a VPN server, creating keys, etc. And manually download and configure a second WireGuard interface locally acting as a VPN client. When we're done, we should be able to directly access resources in our private subnets through their private IPs over the WireGuard VPN.
 
-## Step 1: Create WireGuard Server Instance
+## Step 1: Create WireGuard server instance
 
 To start things off, we'll deploy a new EC2 instance into one of our public subnets. It doesn't matter what subnet you choose as long as your selected subnet shares a VPC with the private subnets you're hoping to reach.
 
@@ -45,7 +45,7 @@ There's one more change we need to make before this instance can host a WireGuar
 
 ![Stop source / destination checking](./stop-source-destination-checking.png)
 
-## Step 2: Update Private Subnet Route Table(s)
+## Step 2: Update private subnet route table(s)
 
 As previously said, we needed to stop the source / destination checking for our AWS instance, and that's because the traffic routed through our WireGuard server to our private instances won't appear to come from the instance itself, it will appear to come from the WireGuard internal IP of the client! As we see later, this will be set to `192.168.2.2`.
 
@@ -55,7 +55,7 @@ Create a new route by going to **VPC > Route tables > *\<route table ID>* > Edit
 
 ![Create route](./create-route.png)
 
-## Step 3: Download and Configure WireGuard Server
+## Step 3: Download and configure WireGuard server
 
 This next step requires running commands on the newly launched instance itself. I'll be [connecting with SSH](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html) using the key pair name specified when creating the instance, but feel free to [connect with Session Manager](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-with-systems-manager-session-manager.html) or any other solution you'd like!
 
@@ -129,7 +129,7 @@ sudo systemctl enable wg-quick@wg0
 sudo systemctl start wg-quick@wg0
 ```
 
-## Step 4: Download and Configure WireGuard Client
+## Step 4: Download and configure WireGuard client
 ___
 
 Now that we have the hard part out of the way, it's pretty simple from here. Everything going forward I'll do from my local Windows PC.

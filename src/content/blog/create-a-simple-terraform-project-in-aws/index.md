@@ -18,11 +18,11 @@ There's a few things you'll need before you get setup here:
 1. An AWS account with the ability to create resources in IAM and S3
 2. A local development environment (Mac OS, Windows, or Linux) with the ability to install and run applications
 
-## Solution Overview
+## Solution overview
 
 This solution sets you up a local development environment suitable for Terraform development and deployment to AWS. In the first part we will create an IAM User to be when authenticating AWS CLI & Terraform to our AWS account through access keys. Next we will install AWS CLI and configure it with our newly created access keys. We'll install Terraform and create a simple Terraform project. Finally, we'll bring everything together when we demo applying and destroying the Terraform project in AWS.
 
-## Step 1: Create AWS Access Keys
+## Step 1: Create AWS access keys
 
 For this setup we'll create and authenticate as an [IAM User](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html), however technically [AWS IAM best practice](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) says that users should authenticate with temporary credentials provided by identity provider federation. I'll touch on this in a future article!
 
@@ -178,7 +178,7 @@ I verify installation on my own system by checking the version.
 terraform -v
 ```
 
-## Step 5: Create Terraform Project
+## Step 5: Create Terraform project
 
 Finally we can create our Terraform project! Because some extra files will be created as part of the initialization, I would suggest you create these in a project-specific directory just to isolate the project's scope. Terraform also doesn't have any explicit import concept, and instead, all `.tf` files in the working directory are merged and deployed together on deployment, so another reason for directories.
 
@@ -209,7 +209,7 @@ This is all we need! Terraform is written declaratively in [HashiCorp Configurat
 
 I'd encourage you to dive deeper into Terraform outside of this article, and HashiCorp already has [AWS-specific tutorials](https://developer.hashicorp.com/terraform/tutorials/aws-get-started) you can use for further development.
 
-## Step 6: Deploy Terraform Project
+## Step 6: Deploy Terraform project
 
 The last step is simple, first let's initialize our project. From the directory containing `main.tf` run the following.
 
@@ -345,7 +345,7 @@ Another <u>very</u> important thing to note is that in your working directory, y
 
 One final note on state, because the state file contains all information on deployed resources, [sensitive data may be included in the state](https://developer.hashicorp.com/terraform/language/state/sensitive-data). <u>Always treat the state itself as sensitive data and never commit it to source control like GitHub</u>!
 
-## Step 7: Destroy Terraform Project
+## Step 7: Destroy Terraform project
 
 Just as easy as we created our Terraform project we can destroy it.
 

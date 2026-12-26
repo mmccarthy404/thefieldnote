@@ -227,7 +227,7 @@ styles, and the conventions below. Copy the folder, rename it, replace the
 text, delete `draft: true`. Keep it drafted and do not copy its prose into a
 real post — its wording is instructional, not voice (constraint 13).
 
-**Titles use sentence case.** Proper nouns and code identifiers keep their own
+**Titles and headings use sentence case.** Proper nouns and code identifiers keep their own
 casing — Databricks, Delta Lake, `spark.conf`. Title Case collides with
 lowercase identifiers, which a blog about data tooling hits constantly.
 

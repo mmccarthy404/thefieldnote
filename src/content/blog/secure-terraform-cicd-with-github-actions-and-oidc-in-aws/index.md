@@ -22,11 +22,11 @@ There's a few things you'll need before you walk through this solution:
 2. A GitHub account with the ability to create repos and GitHub Actions
 3. A Terraform S3 Backend and the ability to configure it with a Terraform project
 
-## Solution Overview
+## Solution overview
 
 This solution walks through all steps of creating a a GitHub repo for a Terraform project where we will deploy a simple S3 bucket, complete with a GitHub Actions powered CICD authenticated by GitHub OIDC federated IAM roles.
 
-## Step 1: Create GitHub OIDC Identity Provider
+## Step 1: Create GitHub OIDC identity provider
 
 The first step in this project is to create the GitHub OIDC *identity provider*. This is needed so that we can correctly setup the *trust policy* in the future role we create to authenticate this workload.
 
@@ -42,7 +42,7 @@ Finally click **Add provider** to finish creating the identity provider:
 
 Now if you go to the Identity provider you just created at **IAM > Identity providers > token.actions.githubusercontent.com**, you see and note the ARN under **Summary** as you'll need this in your next step.
 
-## Step 2: Create Repo-Scoped IAM Role
+## Step 2: Create repo-scoped IAM role
 
 Now that we have an Identity Provider setup, we can use it to federate a workload to a *Role*. For the purposes of GitHub OIDC, your workload is basically any process running in a *GitHub Action*, I'll get into what these means a bit later, but in short it's a serverless computing service provided by GitHub, and scoped to an individual repo. Because GitHub Actions are inherently repo-scoped, it makes sense for us to also scope our OIDC federated roles to individual repos so that we can apply [least-privlege permisisons](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege) specific to the repo and workload. 
 
@@ -154,7 +154,7 @@ On the final page, give some meaningful value for **Role name**, I'll use *'gith
 
 ![Create OIDC federate role](./create-oidc-federated-role.png)
 
-## Step 3: Create GitHub Repo
+## Step 3: Create GitHub repo
 
 The final piece of the puzzle here is to create the repo. [Git](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F) is a version control system ubiquitous in the industry and used by developers globally to version their code. [GitHub](https://github.com/about) is just a web-based Git repository, which makes it simple to collaborate and share code both publicly and privately. So while the two are often referred to synonymously, they aren't the same, and you can have Git without GitHub, but you can't have GitHub without Git! Going into the intricates of Git and GitHub is out of scope for this blog, but look into GitHub's [Git tutorial](https://docs.github.com/en/get-started/using-git/about-git) and [GitHub tutorial](https://docs.github.com/en/get-started/using-github/github-flow) for a more technical deep-dive on each. For this article I'll walk though setup from within GitHub's UI.
 
@@ -168,7 +168,7 @@ Click **Create repository** to create your new repo:
 
 ![Create GitHub repo](./create-github-repo.png)
 
-## Step 4: Create Terraform Project
+## Step 4: Create Terraform project
 
 Now that we have the repo created, let's create some code to put in it. I'll be doing this directly in the GitHub UI by clicking into **Add file > Create new file** button directly in the new GitHub repo:
 
