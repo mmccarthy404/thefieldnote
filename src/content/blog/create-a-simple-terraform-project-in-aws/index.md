@@ -5,6 +5,9 @@ pubDate: 2023-11-19
 updatedDate: 2023-12-03
 tags: ['aws', 'terraform']
 ---
+
+*This post was originally published to aheadinthecloud.com and moved here as is.*
+
 Infrastructure as Code (IaC) is the new normal in cloud; I would go as far as to say it's a must have for all production use cases. Don't get me wrong, I love ClickOps, and I'm 100% guilty of clicking through the console to test out the latest and greatest AWS services. But it's hard to ignore the [benefits of IaC](https://aws.amazon.com/what-is/iac/#seo-faq-pairs#what-are-the-benefits-of-infrastructure-as-code); simplifying multi-environment deployments, avoiding configuration errors that could be introduced through manual deployments, and building on best practices through a tracked codebase. I would also add that the declarative nature of IaC makes it self-documenting. Good IaC should be simple to read and understand above anything!
 
 I started my IaC journey with [Terrafom](https://www.terraform.io/), and it's still the tool I use in both professional and personal projects. It's very similar to AWS's [CloudFormation](https://aws.amazon.com/cloudformation/) with the key difference being that Terraform is cloud-agnostic, and you can deploy to AWS as easy as you can deploy to GCP, Azure, or any one of the [thousands of Providers Terraform supports](https://registry.terraform.io/browse/providers)! Terraform was previously open source, however, in 2023 HashiCorp decided to close source Terraform, and those looking for an open source alternative should checkout [OpenTofu](https://opentofu.org/). But still, if you're just getting started with IaC I'd strongly recommend Terraform due to it's ease of use, multi-purpose nature, and general ubiquity in the industry.

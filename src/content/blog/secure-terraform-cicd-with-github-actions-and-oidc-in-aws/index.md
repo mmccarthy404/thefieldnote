@@ -4,6 +4,9 @@ description: "Setup secure Terraform CICD with GitHub Actions authenticated by a
 pubDate: 2024-02-04
 tags: ['aws', 'terraform']
 ---
+
+*This post was originally published to aheadinthecloud.com and moved here as is.*
+
 Automation makes life easier, and coding is no exception. Continuous integration (CI) and continuous deployment (CD), or more commonly referred to collectively as CICD is the coding practice of regularly merging code changes into a central repository or repo coupled with the automation used to build, test and deploy said changes; feel free to dive into a [deeper explanation](https://docs.aws.amazon.com/whitepapers/latest/practicing-continuous-integration-continuous-delivery/what-is-continuous-integration-and-continuous-deliverydeployment.html).
 
 When creating and deploying infrastructure with Terraform and other IaC tools, it's tempting to want to move fast and break things, and when a deployment from your local environment is only one `terraform apply` away, you may ask 'why spend all of this time and effort setting up CICD?'. Without going too much into the details CICD is a simple solution to multiple problems, and you'll immediately get the [benefits](https://docs.aws.amazon.com/whitepapers/latest/practicing-continuous-integration-continuous-delivery/benefits-of-continuous-delivery.html) of automated software release processes, improved developer productivity, improved code quality, and quicker updates.

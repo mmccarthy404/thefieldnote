@@ -4,6 +4,9 @@ description: "AWS NAT gateway is a managed service that lets private subnets con
 pubDate: 2024-04-01
 tags: ['aws', 'networking', 'cost']
 ---
+
+*This post was originally published to aheadinthecloud.com and moved here as is.*
+
 From a security standpoint, [AWS recommends](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html#subnet-security) putting all subnets that don't need to be accessed from the internet within a private subnet as best practice. However, most applications don't exist in a box, and even if access from the *internet* to the instance isn't needed, it's pretty likely that the *instance* will need to access the internet (e.g. pulling some data, hitting an API, downloading binaries from PYPi, etc.). In these cases a NAT solution is required!
 
 But while following best practice to the letter, you'll see that [AWS recommends NAT gateways over NAT instances](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html), citing reliability and performance efficiency. And while the six pillars of the [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) help cloud engineers weigh architectural decisions (operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability), it’s long been an open secret that [NAT gateways are one of the classic AWS gotchas](https://www.lastweekinaws.com/blog/the-aws-managed-nat-gateway-is-unpleasant-and-not-recommended/), having a total cost of ownership (TCO) of over $30 per month, not even counting data processing fees. And when you're a hobbyist building on your own dime, one pillar stands above the rest in importance, cost optimization...
