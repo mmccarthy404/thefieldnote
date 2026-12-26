@@ -278,6 +278,11 @@ Two things depend on this and are easy to break:
   fails silently rather than erroring. Acceptable at two pages; if standalone
   pages reach five or six, move them into their own collection with a schema.
 
+**Response headers belong in `public/_headers`.** Hashed files under `/_astro/`
+are cached for a year; everything else keeps Cloudflare's default revalidation.
+Three basic security headers apply site-wide. There is no Content-Security-Policy:
+Astro's font styles are inline, so one would need per-build hashes.
+
 **Redirects belong in `public/_redirects`, not in a page.** Cloudflare's
 static-asset runtime parses that file and issues real HTTP 301s; the file is
 never served as an asset. `/blog` redirects there, replacing a
@@ -712,8 +717,8 @@ whole reason it was left pointing at a domain that still served Squarespace.
 
 The shape of the setup, so it is not rediscovered:
 
-- **Registrar:** Squarespace until 2026-10-14, then Porkbun. Registration only —
-  DNS does not move with it.
+- **Registrar:** Porkbun, transferred from Squarespace in December 2026.
+  Registration only — DNS does not move with it.
 - **DNS:** Cloudflare zone `thefieldnote.dev`, nameservers `kami` and
   `nitin.ns.cloudflare.com`. The records exist nowhere else.
 - **Apex:** bound to the `thefieldnote` Worker as a **custom domain**, not a
@@ -735,26 +740,17 @@ The shape of the setup, so it is not rediscovered:
   deployed version, including one that still rendered Astro's sample template.
   Disabling them does not delete versions, which remain available for rollback.
 
-**DNSSEC is off deliberately until after the registrar transfer.** It was
-enabled at Squarespace, and turning it off is what takes a domain down: the zone
-is unsigned the moment the switch flips while the registry keeps publishing the
-DS record, so every validating resolver returns SERVFAIL until the DS clears.
-That outage window opens at the click, not at the nameserver change. The order
-is therefore: remove DNSSEC, confirm the DS is actually gone from the registry,
-and only then touch nameservers. In practice Squarespace cleared it in minutes
-against a stated ceiling of 48 hours.
+**DNSSEC is still off and can now be re-enabled.** It was turned off for the
+move to Cloudflare. The registrar transfer has completed and the nameservers
+are still Cloudflare's (both checked 2026-12-26), so nothing blocks it.
+Remaining, author-driven: enable DNSSEC in Cloudflare, then add the DS record
+it issues at Porkbun.
 
-Remaining, author-driven:
-
-1. After **2026-10-14**, unlock `clientTransferProhibited` at Squarespace and
-   transfer the registration to Porkbun. The 60-day ICANN lock dates from
-   registration on 2026-08-15. Do not edit registrant contact details before
-   then — a registrant change can start a fresh 60-day lock.
-2. **Confirm the nameservers are still Cloudflare's once the transfer lands.**
-   The DNS records live only in Cloudflare, so nameservers reset to Porkbun's
-   would take the site down immediately.
-3. Then re-enable DNSSEC, at Cloudflare, adding the DS record it issues at
-   Porkbun. Not while a transfer is pending.
+**If DNSSEC is ever turned off again, order matters.** The zone is unsigned the
+moment the switch flips while the registry keeps publishing the DS record, so
+every validating resolver returns SERVFAIL until the DS clears. Remove the DS
+at the registrar, confirm it is gone from the registry, and only then disable
+signing or touch nameservers.
 
 Attaching an apex domain requires the zone to live on the same Cloudflare
 account; there is no supported ALIAS/ANAME-from-elsewhere path. This was
