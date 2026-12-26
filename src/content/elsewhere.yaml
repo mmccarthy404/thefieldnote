@@ -1,10 +1,15 @@
 # Articles published on other sites, listed at /elsewhere/. Order does not
 # matter; the page sorts by date. Copy the title exactly as published.
-#
-# - id: short-unique-name
-#   title: Title as published
-#   url: https://example.com/article
-#   outlet: Name of the site
-#   pubDate: 2026-12-10
-#   coauthors: [First Last, First Last]
-[]
+- id: genie-agents-snomed-ct
+  title: Power Genie Agents with SNOMED CT and other industry ontologies
+  url: https://www.databricks.com/blog/power-genie-agents-snomed-ct-and-other-industry-ontologies
+  outlet: Databricks Blog
+  pubDate: 2026-12-10
+  coauthors: [Christopher Messer, Yen Low]
+
+- id: aws-healthlake-opensharing-genie-one
+  title: "Talk to your clinical data: unlocking AWS HealthLake with OpenSharing and Genie One"
+  url: https://www.databricks.com/blog/talk-your-clinical-data-unlocking-aws-healthlake-opensharing-and-genie-one
+  outlet: Databricks Blog
+  pubDate: 2026-11-17
+  coauthors: [Lily Goldstein, Douglas Moore, Umair Khalid, Brian Warwick]
