@@ -427,24 +427,28 @@ WCAG's large-text floor is 3:1 at 24px+, and `#169B62` on the paper is 3.38:1.
 The scale runs h1 37 / h2 30 / h3 24, so **the brand hex is already legal on
 every heading in light mode**. `h4` at 18px is not eligible.
 
-Every neutral sits on the brand hue (157.9° nominal) with chroma scaled down —
-roughly an eighth for marks that carry weight, a twentieth for fills. Paper and
-ink were moved onto that hue too: they previously sat at 91° and 258°, so the
-site changed temperature between light and dark. Lightness was held, so
-contrast did not move. Note the swap is **below the just-noticeable threshold**
-(ΔE 0.004–0.010 in OKLab) — it buys a rule with no exception, not a visible
-change. If a genuinely warm paper is ever wanted, it needs roughly three times
-the chroma, around `#faf6ef`, and that is a real aesthetic decision.
+**Light paper is slightly warm, by the author's choice (December 2026).** `--bg`
+is `#faf9f6`, with `--code-bg` `#f4f3ef` and `--rule` `#d3d1c9` on the same
+91–95° hue. That is the launch value. It was moved to a green-tinted `#f7faf8`
+in September so every neutral shared the brand hue, on the grounds that the
+swap was below the just-noticeable threshold; the author noticed it and
+disliked it. **Do not move it back for the sake of a uniform rule.** Lightness
+was held, so contrast barely moved. A creamier `#faf6ef` was compared at the
+same time and not chosen.
+
+Every other neutral — ink, `--muted` and all dark-mode values — sits on the
+brand hue (157.9° nominal) with chroma scaled down: roughly an eighth for marks
+that carry weight, a twentieth for fills.
 
 Below about chroma 0.010 the hue is bookkeeping: one 8-bit step swings it by
 tens of degrees, which is why some tokens read 152–165° rather than 157.9°.
 
 **`::selection` pins `color`, not just a background.** The tint alone drops
-everything but body text under 4.5:1 while selected — links to 3.52, `--muted`
-to 3.81, code comments to 3.72. That is not fixable by picking a different
+everything but body text under 4.5:1 while selected — links to 3.75, `--muted`
+to 3.82, code comments to 3.56. That is not fixable by picking a different
 tint: the paper is already near the top of the luminance scale, so any visible
 highlight of any hue does it. Setting `color: var(--fg)` forces selected runs
-to 11.92:1. Cost: selected code loses its syntax colours while selected.
+to 11.89:1. Cost: selected code loses its syntax colours while selected.
 
 **Interactive elements follow two rules, no exceptions.** Links that must
 identify themselves inside running text — `.prose a` only — carry colour *and*
@@ -471,7 +475,7 @@ are text, so 4.5:1 applies, and most popular themes miss badly in light mode —
 Solarized bottoms out at 2.38:1, One Light 2.29:1, Catppuccin Latte 2.65:1,
 Vitesse 2.08:1. This pair reaches 4.48:1 worst case light, 8.92:1 dark. The
 light `--code-bg` is a shade lighter than first picked specifically so the
-weakest token (comments) clears 4.5:1 at 4.57:1. Astro's config schema drops
+weakest token (comments) clears 4.5:1 at 4.54:1. Astro's config schema drops
 Shiki's `colorReplacements`, so that is the only lever available.
 
 **Captions** use the plugin-free pattern: a Markdown image followed by an
@@ -483,10 +487,9 @@ colocation. MDX components are ruled out by constraint 6.
 tournament so it never got its own blind test. The code fill was chosen in
 round one at the old scale and never compared head-to-head against a neutral
 fill — though note it now measures 1.05:1 against the paper, so it is barely a
-fill at all and the block is delimited mostly by its border. It cannot be
-darkened more than about 2 OKLCH lightness points without pushing the weakest
-syntax token (comments, 4.57:1) under the floor. Both are better judged against
-real posts.
+fill at all and the block is delimited mostly by its border. It has almost
+no room to go darker without pushing the weakest syntax token (comments,
+4.54:1) under the floor. Both are better judged against real posts.
 
 ## Current status
 
@@ -687,12 +690,6 @@ comparisons. Both are entangled with the 80-character question above: the
 measure sets how wide code can be, and the fill cannot be judged until the
 block has a visible edge. Raise them once a few posts exist; do not change
 either unilaterally.
-
-**Warm paper.** Paper and ink now sit on the brand hue, which is invisible
-(ΔE < 0.01) but makes the neutral rule exceptionless. A visibly warm, printed
-paper is a legitimate alternative and would need roughly three times the
-chroma, around `#faf6ef` — a real change, unlike the one already made. Raise
-it against a real post; do not change unilaterally.
 
 **Styling approach — decided.** Plain CSS with custom properties, no Tailwind
 and no component library. One stylesheet, `src/styles/global.css`, driven
