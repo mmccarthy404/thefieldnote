@@ -38,5 +38,5 @@ export const SITE_DESCRIPTION = 'A collection of notes and learnings focused on 
 
 export const SITE_AUTHOR = 'Michael McCarthy';
 
-/** Shown on Posts and Elsewhere while they have no entries. */
+/** Shown on Blog and Elsewhere while they have no entries. */
 export const EMPTY_LIST = 'Nothing to see here.';
