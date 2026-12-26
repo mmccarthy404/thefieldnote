@@ -112,47 +112,37 @@
 	   #169B62 is the brand green, and the only colour on the site. It is used
 	   verbatim wherever the 4.5:1 contrast floor for small text does not
 	   apply — every non-text mark, and all text in dark mode, where it
-	   measures 5.04:1.
+	   measures 5.02:1.
 
-	   On the light paper it measures 3.38:1, below that floor. No light
+	   On the light paper it measures 3.30:1, below that floor. No light
 	   background fixes this: even pure white only reaches 3.56:1. So light-
 	   mode link text uses the same green darkened in OKLCH — identical hue
 	   (157.9deg nominal; sRGB clipping lands it at 156.1deg), chroma at the
-	   lightness — landing at 4.81:1. One colour, rendered legibly.
+	   lightness — landing at 4.70:1. One colour, rendered legibly.
 	   --------------------------------------------------------------------- */
 	--brand: #169b62;
 	--accent: light-dark(#007f4e, #169b62);
 
-	/* Light paper is slightly warm (hue ~91deg) by the author's choice, and
-	   the light --rule and --code-bg follow it. This is the launch value: it
-	   was moved onto the brand hue as #f7faf8 for uniformity, and the author
-	   found that visibly green. Do not move it back. Ink, --muted and every
-	   dark value stay on the brand hue. */
-	--bg: light-dark(#faf9f6, #151816);
-	--fg: light-dark(#1f2220, #d1d6d2);
-
-	/* --- tinted neutrals -------------------------------------------------
-	   Except the light paper, --rule and --code-bg (warm, see --bg), every
-	   neutral sits on the brand's hue, 157.9deg nominal, with
-	   chroma scaled down from it — roughly an eighth for marks that carry
-	   weight, a twentieth for fills. They read as greys, not as green, and
-	   the shared hue is what makes the palette feel like one system rather
-	   than a brand colour dropped onto arbitrary greys.
-
-	   Hue is uniform on purpose. Earlier values sat at 145-154deg because
-	   they were picked by eye; nothing depended on the difference.
+	/* --- paper and ink ---------------------------------------------------
+	   Every neutral, light and dark, is a warm paper or ink tone on one hue
+	   (about 80deg, cream). The brand green is the only green on the page.
+	   The author chose this in December 2026 for a notebook feel, over
+	   neutrals tinted with the brand hue, which read as sickly. Do not tint
+	   them green again.
 
 	   Chroma and hue are free to retune. Lightness is not: contrast follows
-	   lightness, and --muted is text. Rotating --muted from its original
-	   blue-grey (hue 261deg) to the brand angle moved contrast only 4.93:1
-	   to 4.89:1 in light and 5.46:1 to 5.50:1 in dark, because L was held.
+	   lightness, and --muted is text (4.82:1 light, 5.42:1 dark). At these
+	   chromas one 8-bit step swings the hue by several degrees, so measured
+	   hues run 67-85deg.
 	   --------------------------------------------------------------------- */
-	--muted: light-dark(#657069, #86918a);
+	--bg: light-dark(#faf6ef, #191714);
+	--fg: light-dark(#23211d, #d8d4cd);
+	--muted: light-dark(#726c63, #928d84);
 	/* Light value darkened from #d6e2da. At that value the light hairline
 	   was 1.27:1 against the page while the dark one was 1.79:1 — the same
 	   element, twice the separation in dark mode, with table rules and the
 	   blockquote bar close to invisible on a light screen. */
-	--rule: light-dark(#d3d1c9, #39453e);
+	--rule: light-dark(#d8d0c3, #464139);
 
 	/* Deliberately its own token, not an alias of --rule by accident: a code
 	   block's edge and a page hairline are different jobs that happen to
@@ -161,11 +151,11 @@
 	--code-border: var(--rule);
 
 	/* A shade lighter than the tint first picked, so the weakest token in the
-	   syntax theme (comments, #66707b) clears 4.5:1 against it — 4.54:1. That
-	   leaves it only 1.7% of the lightness scale from --bg, so the fill barely
+	   syntax theme (comments, #66707b) clears 4.5:1 against it — 4.52:1. That
+	   leaves it only 1.2% of the lightness scale from --bg, so the fill barely
 	   reads and the block is delimited mostly by its border. Flagged in
 	   AGENTS.md as open; judge it against a real post. */
-	--code-bg: light-dark(#f4f3ef, #0f1110);
+	--code-bg: light-dark(#f7f2ea, #12100e);
 }
 
 :root[data-theme='light'] {
@@ -205,10 +195,10 @@ main {
 }
 
 /* The tint alone drops everything except body text under 4.5:1 while it is
-   selected — links to 3.75, --muted to 3.82, code comments to 3.56. That is
+   selected — links to 3.68, --muted to 3.77, code comments to 3.55. That is
    not fixable by choosing a different tint: the page is already near the top
    of the luminance scale, so ANY visible highlight of ANY hue does it.
-   Pinning `color` forces selected runs to the body colour (11.89:1) instead.
+   Pinning `color` forces selected runs to the body colour (11.66:1) instead.
    Cost: selected code loses its syntax colours while selected. */
 ::selection {
 	background: color-mix(in srgb, var(--brand) 22%, transparent);
