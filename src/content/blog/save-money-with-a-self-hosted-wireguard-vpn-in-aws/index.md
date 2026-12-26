@@ -1,6 +1,6 @@
 ---
 title: "Save money with a self-hosted WireGuard VPN in AWS"
-description: "In almost every case, resources deployed to the cloud don't exist in a bubble, and eventually need to be accessed directly by users. Solutions like AWS Client VPN work, but are expensive to people still learning and experimenting with AWS. Self-hosting a WireGuard VPN is a simple way to provide VPN access to your private subnets securely and cheaply, with savings of over 97%"
+description: "Self-hosting a WireGuard VPN is a simple way to provide VPN access to your private subnets securely and cheaply, with savings of over 97%"
 pubDate: 2024-08-20
 tags: ['how-to', 'aws', 'networking', 'open-source']
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Secure Terraform CICD with GitHub Actions and OIDC in AWS"
-description: "Setup secure Terraform CICD with GitHub Actions authenticated by a GitHub OIDC federated IAM roles according to best practices"
+description: "Setup secure Terraform CICD with GitHub Actions authenticated by a GitHub OIDC federated IAM role according to best practices"
 pubDate: 2024-02-04
 tags: ['how-to', 'aws', 'identity', 'object-storage', 'iac', 'terraform', 'github', 'devops']
 ---
