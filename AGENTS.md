@@ -110,7 +110,7 @@ firsthand. If a task seems to require breaking one, stop and ask.
 
     **Out of scope:** code, components, layouts, config, this file, commit
     messages and PR descriptions. Those are not content on the site. Plain
-    functional labels — "Skip to content", "Posts", "About", "Draft" — are
+    functional labels — "Skip to content", "Blog", "About", "Draft" — are
     interface furniture, not voice.
 
     **Reviewing is encouraged, and is the useful role.** Flag typos, grammar,
@@ -206,10 +206,10 @@ portable to any other generator:
 
 ```yaml
 title:         # string, required
-description:   # string, required — used for OG and RSS
+description:   # string, required, 155 characters or fewer — lists, OG, RSS
 pubDate:       # date, required
 updatedDate:   # date, optional
-tags:          # string[], default [] — lowercase letters/numbers, single hyphens
+tags:          # string[], default [] — up to three, from TAGS in the schema
 draft:         # boolean, default false
 heroImage:     # optional
 canonicalUrl:  # optional — for posts cross-posted elsewhere
@@ -218,8 +218,14 @@ canonicalUrl:  # optional — for posts cross-posted elsewhere
 Do **not** add an issue or series number field. Numbered posts were considered
 and rejected.
 
-Tags are validated as URL-safe slugs (for example, `unity-catalog`). Publication
-dates render in UTC so date-only frontmatter agrees between local and CI builds.
+**Tags come from a fixed list**, `TAGS` in `src/content.config.ts`, with at most
+three per post; anything else fails the build. The old posts had 12 tags across
+five posts, two of them on every post. Tag the subject, not the kind of post
+(no `how-to`), and do not add `databricks`: most posts will be about it, so it
+would mean "everything". Add a tag only when about three posts will share it,
+and ask the author first.
+
+Publication dates render in UTC so date-only frontmatter agrees between local and CI builds.
 
 **Start from `src/content/blog/example/`.** It is a permanently-drafted
 reference post carrying every frontmatter field, all the Markdown this site
@@ -274,7 +280,7 @@ it.
 **Articles published on other sites go in `src/content/elsewhere.yaml`** and are
 listed at `/elsewhere/`. One entry each: title exactly as published, URL,
 outlet, date, co-authors. Links only — never repost the text. They stay out of
-Posts, RSS and tags because they are co-authored and sit on an employer's site,
+Blog, RSS and tags because they are co-authored and sit on an employer's site,
 while the about page says everything here is handwritten and personal opinion.
 
 ## Page format — `.md` or `.astro`
@@ -448,14 +454,15 @@ arithmetic, not preference. `#169B62` has luminance 0.245; a colour passing
 admit one. **Do not try to "simplify" the pair.**
 
 There is one legitimate route to the raw hex in light mode, unused so far:
-WCAG's large-text floor is 3:1 at 24px+, and `#169B62` on the paper is 3.30:1.
+WCAG's large-text floor is 3:1 at 24px+, and `#169B62` on the paper is 3.41:1.
 The scale runs h1 37 / h2 30 / h3 24, so **the brand hex is already legal on
 every heading in light mode**. `h4` at 18px is not eligible.
 
 **Neutrals are paper and ink, by the author's choice (December 2026).** Every
 neutral in both modes sits on one warm cream hue, about 80°, so the brand green
-is the only green on the page. The aim is a notebook: `--bg` is `#faf6ef` in
-light mode and a warm charcoal, `#191714`, in dark.
+is the only green on the page. The aim is a notebook: `--bg` is `#fcfaf6` in
+light mode and a warm charcoal, `#191714`, in dark. The light paper was first
+`#faf6ef`; the author found it noticeably cream and chose a lighter one.
 
 Until then the neutrals were tinted with the brand hue (157.9°). The reasoning
 was that the tint sat below the just-noticeable threshold; the author noticed it
@@ -468,18 +475,25 @@ chromas one 8-bit step swings the hue by several degrees, which is why the
 tokens measure 67–85° rather than exactly 80°.
 
 **`::selection` pins `color`, not just a background.** The tint alone drops
-everything but body text under 4.5:1 while selected — links to 3.68, `--muted`
-to 3.77, code comments to 3.55. That is not fixable by picking a different
+everything but body text under 4.5:1 while selected — links to 3.78, `--muted`
+to 3.88, code comments to 3.60. That is not fixable by picking a different
 tint: the paper is already near the top of the luminance scale, so any visible
 highlight of any hue does it. Setting `color: var(--fg)` forces selected runs
-to 11.66:1. Cost: selected code loses its syntax colours while selected.
+to 12.00:1. Cost: selected code loses its syntax colours while selected.
 
 **Interactive elements follow two rules, no exceptions.** Links that must
 identify themselves inside running text — `.prose a` only — carry colour *and*
 an underline at rest, and thicken the underline on hover; colour alone would
 fail colour-blind readers and hover does not exist on touch. Links whose
 clickability is obvious from position — nav, footer, post-list titles and post
-tags — are `--muted` at rest and take `--accent` on hover, nothing else.
+tags — are `--muted` at rest and take `--accent` on hover, nothing else. The
+site name is the masthead rather than one of these links: it and its mark are
+always `--accent`, at 20px so it is not smaller than the 19px body.
+
+**Pages in the menu show no heading.** Blog, Elsewhere and About keep an `h1` for
+screen readers (`.sr-only`; `hideTitle: true` in a Markdown page), but the
+highlighted menu item names the page. At 37px the word "Blog" outranked the site
+name. Posts, tag pages and the 404 page keep visible headings.
 
 Post tags render as `#tag`, with the hash generated by CSS `::before` rather
 than stored, so the tag string stays clean for the URL, the frontmatter and the
@@ -499,7 +513,7 @@ are text, so 4.5:1 applies, and most popular themes miss badly in light mode —
 Solarized bottoms out at 2.38:1, One Light 2.29:1, Catppuccin Latte 2.65:1,
 Vitesse 2.08:1. This pair reaches 4.48:1 worst case light, 8.92:1 dark. The
 light `--code-bg` is a shade lighter than first picked specifically so the
-weakest token (comments) clears 4.5:1 at 4.52:1. Astro's config schema drops
+weakest token (comments) clears 4.5:1 at 4.59:1. Astro's config schema drops
 Shiki's `colorReplacements`, so that is the only lever available.
 
 **Captions** use the plugin-free pattern: a Markdown image followed by an
@@ -510,10 +524,10 @@ colocation. MDX components are ruled out by constraint 6.
 **Still open, deliberately.** Line length was pinned at 72ch during the scale
 tournament so it never got its own blind test. The code fill was chosen in
 round one at the old scale and never compared head-to-head against a neutral
-fill — though note it now measures 1.03:1 against the paper, so it is barely a
+fill — though note it now measures 1.05:1 against the paper, so it is barely a
 fill at all and the block is delimited mostly by its border. It has almost
 no room to go darker without pushing the weakest syntax token (comments,
-4.52:1) under the floor. Both are better judged against real posts.
+4.59:1) under the floor. Both are better judged against real posts.
 
 ## Current status
 
@@ -554,7 +568,7 @@ when editing the styles or build pipeline:
 - Prose uses `overflow-wrap: anywhere` to contain long URLs. Code blocks keep
   `white-space: pre` and horizontal scrolling; no typography or spacing token
   was changed.
-- Tags are validated as URL-safe slugs, publication dates render in UTC, and
+- Tags are validated against a fixed list, publication dates render in UTC, and
   `.env.*` is ignored except for a shareable `.env.example`.
 - `SITE_URL` drives Astro config and generated static `robots.txt`. Naming the
   planned domain before cutover meant no code change was needed when DNS
@@ -590,6 +604,9 @@ tab strip. Known trade-off: Lucide leaves the board's right edge open where the
 pen crosses it, which reads as depth at 32px and as an unclosed rectangle at
 1x 16px. Accepted deliberately.
 
+`Header.astro` repeats the same paths inline beside the site name, so it can take
+the text colour. Change both together.
+
 Regenerate the `.ico` after any change to the SVG. `sharp` is already a
 dependency and emits PNGs; the ICO container is a 6-byte header plus one 16-byte
 directory entry per image, then the PNG payloads.
@@ -606,7 +623,7 @@ sitemap; see Content conventions.
 about page, 404 page and the tag-page description template. The about page
 states this publicly, which is what constraint 13 exists to protect. The only
 agent-written strings still rendered are plain interface labels — "Skip to
-content", "Posts", "About", "Draft", "Updated" — and the `©` line.
+content", "Blog", "About", "Draft", "Updated" — and the `©` line.
 
 
 ## Roadmap

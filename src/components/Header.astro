@@ -6,12 +6,29 @@ import HeaderLink from './HeaderLink.astro';
 <header class="site-head">
 	<div class="wrap site-head-inner">
 		<div>
-			<a class="site-title" href="/">{SITE_TITLE}</a>
+			<a class="site-title" href="/">
+				{/* Same paths as public/favicon.svg, inline so it takes the text colour. */}
+				<svg
+					class="site-mark"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M16 4h2a2 2 0 0 1 2 2v2"></path>
+					<path d="M21.34 15.664a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path>
+					<path d="M8 22H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+					<rect x="8" y="2" width="8" height="4" rx="1"></rect>
+				</svg>{SITE_TITLE}
+			</a>
 			{/* Renders nothing until a tagline is written; see consts.ts. */}
 			{SITE_TAGLINE && <span class="site-tagline">{SITE_TAGLINE}</span>}
 		</div>
 		<nav class="site-nav" aria-label="Main">
-			<HeaderLink href="/">Posts</HeaderLink>
+			<HeaderLink href="/">Blog</HeaderLink>
 			<HeaderLink href="/elsewhere/">Elsewhere</HeaderLink>
 			<HeaderLink href="/about/">About</HeaderLink>
 		</nav>

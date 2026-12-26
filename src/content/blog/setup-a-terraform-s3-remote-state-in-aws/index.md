@@ -2,7 +2,7 @@
 title: "Setup a Terraform S3 remote state in AWS"
 description: "Create a Terraform project and required infrastructure for a remote S3 backend with state locking (S3 & DynamoDB) in AWS"
 pubDate: 2023-12-03
-tags: ['how-to', 'aws', 'identity', 'object-storage', 'nosql', 'iac', 'terraform']
+tags: ['aws', 'terraform']
 ---
 If you use Terraform in a team or in any serious projects, you can't afford to use the default [local backend](https://developer.hashicorp.com/terraform/language/settings/backends/local). Aside from the impracticalities that come about trying to hypothetically share a local backend across a development team, you'll constantly run the risk of your state being accidentally deleted, and in larger Terraform projects, that means that hundreds of resources could get orphaned across your AWS account(s), requiring manual deletion. And believe me, I can tell you from experience it's not fun...
 

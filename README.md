@@ -46,7 +46,7 @@ title: 'Delta write conflicts are a layout problem'
 description: 'Used for the post list, RSS, and social previews.'
 pubDate: 2026-09-13
 updatedDate: 2026-09-20   # optional
-tags: ['databricks', 'delta-lake']
+tags: ['unity-catalog', 'cost']
 draft: false
 heroImage: './images/hero.png'   # optional, relative to the post
 canonicalUrl: 'https://elsewhere.example/post'   # optional, if cross-posted
@@ -69,7 +69,8 @@ as a unit. For a caption, follow the image with an italic-only paragraph:
 *The caption goes here.*
 ```
 
-**Tags** generate `/tags/<tag>/` pages automatically.
+**Tags** generate `/tags/<tag>/` pages automatically. Use one to three, from the
+list in `src/content.config.ts`; any other tag fails the build.
 
 ## Deploying
 

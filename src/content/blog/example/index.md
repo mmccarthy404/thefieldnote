@@ -5,7 +5,7 @@ title: Example post
 description: A reference post showing the frontmatter, Markdown and image conventions this site uses. Around 150 characters is the target.
 pubDate: 2026-09-20
 # updatedDate: 2026-09-21      # optional, shows "Updated" in the post meta
-tags: ['databricks', 'unity-catalog']
+tags: ['unity-catalog']         # one to three, from the list in src/content.config.ts
 # canonicalUrl: https://...    # optional, only if cross-posted elsewhere
 heroImage: ./hero.png          # optional, colocated, becomes the og:image
 draft: true                    # a reference file, never publish this
@@ -31,7 +31,7 @@ Below h3 the scale stops signalling hierarchy.
 ## Links
 
 Internal links are relative: [the about page](/about/) or
-[a tag page](/tags/databricks/). External ones are ordinary URLs, like
+[a tag page](/tags/unity-catalog/). External ones are ordinary URLs, like
 [the Astro docs](https://docs.astro.build/). Both render green and underlined,
 and thicken on hover.
 
