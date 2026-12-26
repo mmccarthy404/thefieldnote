@@ -743,29 +743,46 @@ main {
 	font-weight: 600;
 }
 
-/* Pages in the menu show no heading: the highlighted menu item names them. Their
-   h1 is .sr-only, and content starts where a post's date line would. */
+/* Pages in the menu, and tag pages, show no heading: the highlighted menu item
+   or tag names them. Their h1 is .sr-only, and content starts where a post's date line would. */
 .page-top {
 	padding-top: var(--space-14);
 }
 .page-top + .post-list > li:first-child > a,
+.tag-index + .post-list > li:first-child > a,
 .page-top + .empty {
 	padding-top: 0;
 }
-.page-head {
-	padding-top: 3.5rem;
-	margin-bottom: 1rem;
+/* Every tag in use, above the post list on the home page and on tag pages. */
+.tag-index {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-5);
+	margin-bottom: var(--space-7);
 }
-.page-head h1 {
+/* One small line does not need the full gap that sits above a page's text. */
+.page-top:has(+ .tag-index) {
+	padding-top: var(--space-7);
+}
+.tag-index a {
 	font-family: var(--font-head);
-	font-weight: var(--weight-head);
-	font-size: var(--size-h1);
-	line-height: var(--lh-head);
-	margin: 0 0 var(--space-2);
-}
-.page-head p {
+	font-size: var(--size-ui);
 	color: var(--muted);
-	margin: 0;
+	text-decoration: none;
+}
+.tag-index a::before {
+	content: '#';
+}
+.tag-index a:hover,
+.tag-index a[aria-current] {
+	color: var(--accent);
+}
+.tag-index a[aria-current] {
+	font-weight: 600;
+}
+.tag-count {
+	font-size: var(--size-meta);
+	margin-left: 0.15em;
 }
 .empty {
 	color: var(--muted);
