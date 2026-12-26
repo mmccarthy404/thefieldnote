@@ -632,7 +632,8 @@ main {
 }
 
 /* Captions without a rehype plugin: an italic-only paragraph directly after an
-   image paragraph. Plain Markdown, images stay colocated with the post. */
+   image paragraph. :only-child ignores plain text, so check-build guards
+   against a normal paragraph with one italic phrase matching too. Plain Markdown, images stay colocated with the post. */
 .prose p:has(> img) + p:has(> em:only-child) {
 	margin-top: 0;
 	font-size: var(--size-ui);
@@ -712,8 +713,8 @@ main {
 }
 /* Colour only, no underline — matching .site-nav and .site-foot. Links whose
    clickability is obvious from position get a single hover signal; links that
-   must identify themselves inside running text (.prose a, .post-tags a) carry
-   colour and an underline at rest instead. */
+   must identify themselves inside running text (.prose a) carry colour and an
+   underline at rest instead. */
 .post-list a:hover .post-list-title {
 	color: var(--accent);
 }
@@ -744,7 +745,8 @@ main {
 }
 
 /* Pages in the menu, and tag pages, show no heading: the highlighted menu item
-   or tag names them. Their h1 is .sr-only, and content starts where a post's date line would. */
+   or tag names them. Their h1 is .sr-only, and content starts where a post's
+   date line would. */
 .page-top {
 	padding-top: var(--space-14);
 }

@@ -277,10 +277,10 @@ responsive `srcset`, intrinsic width/height and lazy loading. A 5.8KB test PNG
 was served at 632 bytes. Files in `public/` are copied verbatim and get none of
 it.
 
-**Articles published on other sites go in `src/content/elsewhere.yaml`** and are
+**Pieces on other sites that the author wrote or is quoted in go in `src/content/elsewhere.yaml`** and are
 listed at `/elsewhere/`. One entry each: title exactly as published, URL,
 outlet, date, co-authors. Links only — never repost the text. They stay out of
-Blog, RSS and tags because they are co-authored and sit on an employer's site,
+Blog, RSS and tags because they are co-authored or written by someone else,
 while the about page says everything here is handwritten and personal opinion.
 
 ## Page format — `.md` or `.astro`
@@ -449,14 +449,14 @@ All coloured **text** uses `--accent`, `light-dark(#007f4e, #169b62)`.
 
 **One hex cannot serve both modes.** This was re-derived numerically and is
 arithmetic, not preference. `#169B62` has luminance 0.245; a colour passing
-4.5:1 against both the light and dark papers would need luminance ≤0.167 and
+4.5:1 against both the light and dark papers would need luminance ≤0.174 and
 ≥0.214 at once. No colour of any hue can. Even pure white and pure black do not
 admit one. **Do not try to "simplify" the pair.**
 
 There is one legitimate route to the raw hex in light mode, unused so far:
 WCAG's large-text floor is 3:1 at 24px+, and `#169B62` on the paper is 3.41:1.
 The scale runs h1 37 / h2 30 / h3 24, so **the brand hex is already legal on
-every heading in light mode**. `h4` at 18px is not eligible.
+every heading in light mode**. `h4` at 19px is not eligible.
 
 **Neutrals are paper and ink, by the author's choice (December 2026).** Every
 neutral in both modes sits on one warm cream hue, about 80°, so the brand green
@@ -485,15 +485,17 @@ to 12.00:1. Cost: selected code loses its syntax colours while selected.
 identify themselves inside running text — `.prose a` only — carry colour *and*
 an underline at rest, and thicken the underline on hover; colour alone would
 fail colour-blind readers and hover does not exist on touch. Links whose
-clickability is obvious from position — nav, footer, post-list titles and post
-tags — are `--muted` at rest and take `--accent` on hover, nothing else. The
+clickability is obvious from position take `--accent` on hover, nothing else. At
+rest, nav, footer and tags are `--muted`; post titles, in lists and in the
+previous and next links, are `--fg`. The
 site name is the masthead rather than one of these links: it and its mark are
 always `--accent`, at 20px so it is not smaller than the 19px body.
 
 **The home page and tag pages list every tag in use, with counts, above the
-posts**, most used first, from `TagIndex.astro`. On a tag page the current one is highlighted, which
-replaces a visible heading; "Blog" in the menu leads back to everything. Without it tags could only be reached from the foot of a post. If it outgrows a line or
-two, give tags their own page.
+posts**, most used first, from `TagIndex.astro`. On a tag page the current one
+is highlighted, which replaces a visible heading; "Blog" in the menu leads back
+to everything. Without it tags could only be reached from the foot of a post. If
+it outgrows a line or two, give tags their own page.
 
 **Each post ends with previous and next links**, by date, from
 `src/pages/blog/[...slug].astro`. The author's old site had these, tags and a
@@ -530,7 +532,9 @@ Shiki's `colorReplacements`, so that is the only lever available.
 **Captions** use the plugin-free pattern: a Markdown image followed by an
 italic-only paragraph, styled via `:has()`. Astro only rewrites Markdown image
 syntax, so a raw `<figure>` would force images into `public/` and break
-colocation. MDX components are ruled out by constraint 6.
+colocation. MDX components are ruled out by constraint 6. The selector cannot see
+plain text, so a normal paragraph after an image with exactly one italic phrase
+also matches; `check:build` fails on it, and a trailing `<wbr>` fixes it.
 
 **Still open, deliberately.** Line length was pinned at 72ch during the scale
 tournament so it never got its own blind test. The code fill was chosen in
@@ -634,7 +638,8 @@ sitemap; see Content conventions.
 about page, 404 page and the tag-page description template. The about page
 states this publicly, which is what constraint 13 exists to protect. The only
 agent-written strings still rendered are plain interface labels — "Skip to
-content", "Blog", "About", "Draft", "Updated" — and the `©` line.
+content", "Blog", "About", "Draft", "Updated", "Previous", "Next", and the
+screen-reader names "Tags" and "More posts" — and the `©` line.
 
 
 ## Roadmap

@@ -393,7 +393,7 @@ Now the second part of our CICD pipeline runs, the actual deployment! Remember h
 
 ![GitHub Action runs Terraform apply](./github-action-terraform-apply.png)
 
-Success! The output from our action looks like the automation worked perfectly, the original bucket was destroyed and a new one created in it's place called *'terraform-use-case-bucket-3'*! Once more we can validate in console to confirm we see the bucket:
+Success! The output from our action looks like the automation worked perfectly, the original bucket was destroyed and a new one created in it's place called *'terraform-use-case-bucket-3'*! Once more we can validate in console to confirm we see the bucket:<wbr>
 
 ![CICD created bucket](./cicd-created-bucket.png)
 

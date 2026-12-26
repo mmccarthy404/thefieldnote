@@ -46,7 +46,7 @@ const blog = defineCollection({
 		}),
 });
 
-// Articles the author published on other sites. Links only: the text lives with
+// Pieces on other sites that the author wrote or is quoted in. Links only: the text lives with
 // its publisher and is never copied here.
 const elsewhere = defineCollection({
 	loader: file('./src/content/elsewhere.yaml'),
