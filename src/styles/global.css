@@ -380,6 +380,44 @@ main {
 	text-decoration: none;
 }
 
+/* Previous is the older post, next the newer. Stacked on a phone; side by side
+   once there is room for two titles. */
+.post-nav {
+	display: grid;
+	gap: var(--space-6);
+	margin-top: var(--space-10);
+}
+.prose .post-nav a {
+	font-family: var(--font-head);
+	font-size: var(--size-ui);
+	font-weight: var(--weight-head);
+	line-height: 1.5;
+	color: var(--fg);
+	text-decoration: none;
+}
+.prose .post-nav a:hover {
+	color: var(--accent);
+	text-decoration: none;
+}
+.post-nav-label {
+	display: block;
+	font-size: var(--size-meta);
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: 0.09em;
+	color: var(--muted);
+	margin-bottom: var(--u);
+}
+@media (min-width: 40rem) {
+	.post-nav {
+		grid-template-columns: 1fr 1fr;
+	}
+	.post-nav-next {
+		grid-column: 2;
+		text-align: right;
+	}
+}
+
 /* --- prose ---------------------------------------------------------------- */
 
 .prose {

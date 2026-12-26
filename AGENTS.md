@@ -490,6 +490,11 @@ tags — are `--muted` at rest and take `--accent` on hover, nothing else. The
 site name is the masthead rather than one of these links: it and its mark are
 always `--accent`, at 20px so it is not smaller than the 19px body.
 
+**Each post ends with previous and next links**, by date, from
+`src/pages/blog/[...slug].astro`. The author's old site had these, tags and a
+back link in a left column. A column was rejected: it competes with the text and
+does not fit on a phone.
+
 **Pages in the menu show no heading.** Blog, Elsewhere and About keep an `h1` for
 screen readers (`.sr-only`; `hideTitle: true` in a Markdown page), but the
 highlighted menu item names the page. At 37px the word "Blog" outranked the site
