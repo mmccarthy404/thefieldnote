@@ -1,6 +1,6 @@
 ---
 title: "Setup a Terraform S3 remote state in AWS"
-description: "Create a Terraform project and required infrastructure for a remote S3 backend with state locking (S3 & DynamoDB) in AWS. Apply with the remote backend and observe how the backend infrastructure works together to protect your state"
+description: "Create a Terraform project and required infrastructure for a remote S3 backend with state locking (S3 & DynamoDB) in AWS"
 pubDate: 2023-12-03
 tags: ['how-to', 'aws', 'identity', 'object-storage', 'nosql', 'iac', 'terraform']
 ---
