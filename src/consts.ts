@@ -38,5 +38,11 @@ export const SITE_DESCRIPTION = 'A collection of notes and learnings focused on 
 
 export const SITE_AUTHOR = 'Michael McCarthy';
 
+/** The author's profiles, linked from the footer of every page. */
+export const PROFILES = [
+	{ name: 'LinkedIn', url: 'https://www.linkedin.com/in/michael-jos-mccarthy' },
+	{ name: 'GitHub', url: 'https://github.com/mmccarthy404' },
+];
+
 /** Shown on Blog and Elsewhere while they have no entries. */
 export const EMPTY_LIST = 'Nothing to see here.';

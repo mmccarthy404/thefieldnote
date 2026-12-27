@@ -502,6 +502,10 @@ it outgrows a line or two, give tags their own page.
 back link in a left column. A column was rejected: it competes with the text and
 does not fit on a phone.
 
+**The footer links to the author's LinkedIn and GitHub**, from `PROFILES` in
+`src/consts.ts`. They are there rather than on About because most readers arrive
+on a post. The footer reuses `.site-nav`, so the links match the menu.
+
 **Pages in the menu show no heading.** Blog, Elsewhere and About keep an `h1` for
 screen readers (`.sr-only`; `hideTitle: true` in a Markdown page), but the
 highlighted menu item names the page. At 37px the word "Blog" outranked the site
@@ -639,7 +643,8 @@ about page, 404 page and the tag-page description template. The about page
 states this publicly, which is what constraint 13 exists to protect. The only
 agent-written strings still rendered are plain interface labels — "Skip to
 content", "Blog", "About", "Draft", "Updated", "Previous", "Next", and the
-screen-reader names "Tags" and "More posts" — and the `©` line.
+screen-reader names "Tags", "More posts" and "Profiles", the footer's
+"LinkedIn" and "GitHub" — and the `©` line.
 
 
 ## Roadmap
