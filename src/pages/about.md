@@ -1,7 +1,6 @@
 ---
 layout: ../layouts/Page.astro
 title: About
-description: Who am I and why does this blog exist?
 hideTitle: true
 ---
 
