@@ -1,9 +1,12 @@
 ---
-import { SITE_AUTHOR } from '../consts';
+import { PROFILES, SITE_AUTHOR } from '../consts';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="wrap site-foot">
 	<span>&copy; {year} {SITE_AUTHOR}</span>
+	<nav class="site-nav" aria-label="Profiles">
+		{PROFILES.map(({ name, url }) => <a href={url} rel="me">{name}</a>)}
+	</nav>
 </footer>
