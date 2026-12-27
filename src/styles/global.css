@@ -55,7 +55,6 @@
 	--space-10: calc(var(--u) * 10); /* 40px */
 	--space-12: calc(var(--u) * 12); /* 48px */
 	--space-14: calc(var(--u) * 14); /* 56px */
-	--space-16: calc(var(--u) * 16); /* 64px */
 	--space-20: calc(var(--u) * 20); /* 80px */
 
 	--rhythm: var(--space-7); /* 28px — the gap between blocks */
@@ -423,7 +422,7 @@ main {
 .prose {
 	max-width: var(--measure);
 	margin-inline: auto;
-	padding: 0 var(--space-5) var(--space-16);
+	padding: 0 var(--space-5);
 	overflow-wrap: anywhere;
 }
 
@@ -624,18 +623,14 @@ main {
 .prose p:has(> img) {
 	margin: var(--space-8) 0 var(--rhythm);
 }
-/* The tuck belongs to the captioned case only. Applied unconditionally it
-   left an uncaptioned image 11.4px from the paragraph below and 38px from the
-   one above, so it read as belonging to the text after it. */
-.prose p:has(> img):has(+ p:has(> em:only-child)) {
-	margin-bottom: var(--space-3);
-}
-
 /* Captions without a rehype plugin: an italic-only paragraph directly after an
    image paragraph. :only-child ignores plain text, so check-build guards
    against a normal paragraph with one italic phrase matching too. Plain Markdown, images stay colocated with the post. */
+/* The negative margin collapses with the image's --rhythm to leave 12px. It is
+   set here, not on the image, because that would need :has() inside :has(),
+   which is invalid: browsers silently drop the whole rule. */
 .prose p:has(> img) + p:has(> em:only-child) {
-	margin-top: 0;
+	margin-top: calc(var(--space-3) - var(--rhythm));
 	font-size: var(--size-ui);
 	font-style: normal;
 	line-height: 1.5;
