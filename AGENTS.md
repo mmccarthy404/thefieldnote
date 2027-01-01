@@ -75,8 +75,8 @@ firsthand. If a task seems to require breaking one, stop and ask.
    an escape hatch that has never been needed, not a requirement — do not build
    MDX-dependent tooling or components speculatively.
 7. **No build-time Mermaid.** `rehype-mermaid` pulls in Playwright/Chromium. It
-   was considered and cut; no diagram need has been established. If a diagram is
-   ever needed, commit an exported SVG.
+   was considered and cut. If a diagram is needed, generate it as an image; see
+   Generated images.
 8. **100% static.** No browser storage, no client-side data fetching, no runtime
    API calls.
 9. **Minimal JS.** Astro ships zero JS by default. Any island must be justified
@@ -282,6 +282,34 @@ listed at `/elsewhere/`. One entry each: title exactly as published, URL,
 outlet, date, co-authors. Links only — never repost the text. They stay out of
 Blog, RSS and tags because they are co-authored or written by someone else,
 while the about page says everything here is handwritten and personal opinion.
+
+## Generated images
+
+Diagrams and other images are generated with Nano Banana 3
+(`gemini-nano-banana-3`) at high thinking. Start every prompt with this block,
+then describe the image:
+
+```
+Hand-inked technical diagram, like a neat page from an engineer's field notebook.
+Warm paper background #fcfaf6. Ink #23211d lines and text, one even stroke.
+Fills only warm grey #dad3c7 and muted #726c63. Green #007f4e only where stated.
+Text in IBM Plex Sans (wide letters, angled cuts on t, f and r), exactly as
+written, and no other text.
+Flat: no shadows, gradients, 3D, photos or logos.
+```
+
+The colours are the site's own. The green is the light-mode `--accent`, because
+an image never switches to dark mode.
+
+- Describe the layout left to right, put every label in quotes, and say what is
+  green.
+- 21:9 for a hero image, since the post page crops heroes to 16:7. Diagrams can
+  be any shape, up to 2048px wide.
+- Make two takes and keep the better one. If both miss, generate again rather
+  than editing.
+- Save the PNG next to the post, like any other image. The author writes the alt
+  text and caption.
+- The lettering is close to Plex, not exact. That is accepted.
 
 ## Page format — `.md` or `.astro`
 
